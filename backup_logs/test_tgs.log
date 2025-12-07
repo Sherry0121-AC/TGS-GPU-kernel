@@ -1,13 +1,6 @@
-docker: 'docker stop' requires at least 1 argument
-
-Usage:  docker stop [OPTIONS] CONTAINER [CONTAINER...]
-
-See 'docker stop --help' for more information
-docker: 'docker rm' requires at least 1 argument
-
-Usage:  docker rm [OPTIONS] CONTAINER [CONTAINER...]
-
-See 'docker rm --help' for more information
+d04aa9482fd3
+61353e0fdc38
+d04aa9482fd3
 + build
 +++ dirname ./hijack/build.sh
 ++ cd ./hijack
@@ -82,744 +75,400 @@ Scanning dependencies of target cuda-control-high-priority
 + cp libcuda-control.so ./libcontroller.so
 + patchelf --set-soname libcontroller.so ./libcontroller.so
 + cd ..
-__main__:INFO [2025-11-14 16:43:17,630] worker, rpc, start, server @ 6889
-__main__:INFO [2025-11-14 16:43:17,630] None, execute, 2, 0, high, docker run --name job_2 --gpus "device=0" --ipc host --network host --cap-add sys_nice -u root --cpuset-cpus 0-9,20-29 -v /home/zhaolei/TGS-GPU-kernel:/cluster -v /home/zhaolei/TGS-GPU-kernel/hijack/high-priority-lib/libcontroller.so:/libcontroller.so:ro -v /home/zhaolei/TGS-GPU-kernel/hijack/high-priority-lib/libcuda.so:/libcuda.so:ro -v /home/zhaolei/TGS-GPU-kernel/hijack/high-priority-lib/libcuda.so.1:/libcuda.so.1:ro -v /home/zhaolei/TGS-GPU-kernel/hijack/high-priority-lib/libnvidia-ml.so:/libnvidia-ml.so:ro -v /home/zhaolei/TGS-GPU-kernel/hijack/high-priority-lib/libnvidia-ml.so.1:/libnvidia-ml.so.1:ro -v /home/zhaolei/TGS-GPU-kernel/hijack/high-priority-lib/ld.so.preload:/etc/ld.so.preload:ro -v /home/zhaolei/TGS-GPU-kernel/gsharing:/etc/gsharing -e TGS_WORKER_IP=10.16.52.172 -e TGS_WORKER_PORT=6889 -e TGS_TRAINER_PORT=37931 -e TGS_JOB_ID=2 -e CUDA_MPS_PIPE_DIRECTORY=/tmp/nvidia-mps -e GPU_CONFIG_FILE=/gpu_config.json -e GPU_STATUS_FILE=/gpu_status.json bingyangwu2000/tf_torch bash -c nice -n -20 python /cluster/workloads/pytorch_imagenet_torchvision.py --iterations 100000 --batch-size 4 --model resnet50 --train-dir /cluster/datasets/tiny-imagenet-200/train --scheduler_ip 10.16.52.172 --trainer_port 37931 --job_id 2
-__main__:INFO [2025-11-14 16:43:17,631] None, execute, 1, 0, low, docker run --name job_1 --gpus "device=0" --ipc host --network host --cap-add sys_nice -u root --cpuset-cpus 0-9,20-29 -v /home/zhaolei/TGS-GPU-kernel:/cluster -v /home/zhaolei/TGS-GPU-kernel/hijack/low-priority-lib/libcontroller.so:/libcontroller.so:ro -v /home/zhaolei/TGS-GPU-kernel/hijack/low-priority-lib/libcuda.so:/libcuda.so:ro -v /home/zhaolei/TGS-GPU-kernel/hijack/low-priority-lib/libcuda.so.1:/libcuda.so.1:ro -v /home/zhaolei/TGS-GPU-kernel/hijack/low-priority-lib/libnvidia-ml.so:/libnvidia-ml.so:ro -v /home/zhaolei/TGS-GPU-kernel/hijack/low-priority-lib/libnvidia-ml.so.1:/libnvidia-ml.so.1:ro -v /home/zhaolei/TGS-GPU-kernel/hijack/low-priority-lib/ld.so.preload:/etc/ld.so.preload:ro -v /home/zhaolei/TGS-GPU-kernel/gsharing:/etc/gsharing -e TGS_WORKER_IP=10.16.52.172 -e TGS_WORKER_PORT=6889 -e TGS_TRAINER_PORT=35473 -e TGS_JOB_ID=1 -e CUDA_MPS_PIPE_DIRECTORY=/tmp/nvidia-mps -e GPU_CONFIG_FILE=/gpu_config.json -e GPU_STATUS_FILE=/gpu_status.json bingyangwu2000/tf_torch bash -c python /cluster/workloads/pytorch_imagenet_torchvision.py --iterations 100000 --batch-size 4 --model resnet50 --train-dir /cluster/datasets/tiny-imagenet-200/train --scheduler_ip 10.16.52.172 --trainer_port 35473 --job_id 1
-__main__:INFO [2025-11-14 16:43:47,583] worker, report, 2, 112.17709716440605, 336
-__main__:INFO [2025-11-14 16:43:57,608] worker, report, 2, 392.02578279037937, 729
-__main__:INFO [2025-11-14 16:44:07,623] worker, report, 2, 388.40005153325234, 1118
-__main__:INFO [2025-11-14 16:44:17,636] worker, report, 2, 386.48988691211775, 1505
-__main__:INFO [2025-11-14 16:44:27,645] worker, report, 2, 389.6444682253968, 1895
-__main__:INFO [2025-11-14 16:44:37,674] worker, report, 2, 375.92533836731303, 2272
-__main__:INFO [2025-11-14 16:44:37,941] worker, report, 1, 0.12451623797008426, 1
-__main__:INFO [2025-11-14 16:44:47,692] worker, report, 2, 392.2863225905515, 2665
-__main__:INFO [2025-11-14 16:44:48,048] worker, report, 1, 7.9153578564258344, 9
-__main__:INFO [2025-11-14 16:44:57,710] worker, report, 2, 390.31075223717806, 3056
-__main__:INFO [2025-11-14 16:44:58,062] worker, report, 1, 28.95980168214001, 38
-__main__:INFO [2025-11-14 16:45:07,722] worker, report, 2, 384.5280842033775, 3441
-__main__:INFO [2025-11-14 16:45:08,081] worker, report, 1, 49.90497325434848, 88
-__main__:INFO [2025-11-14 16:45:17,742] worker, report, 2, 379.25315871483775, 3821
-__main__:INFO [2025-11-14 16:45:18,243] worker, report, 1, 61.99669450945224, 151
-__main__:INFO [2025-11-14 16:45:27,769] worker, report, 2, 380.9474025410963, 4203
-__main__:INFO [2025-11-14 16:45:28,347] worker, report, 1, 60.37046402823266, 212
-__main__:INFO [2025-11-14 16:45:37,798] worker, report, 2, 379.9100343232087, 4584
-__main__:INFO [2025-11-14 16:45:38,456] worker, report, 1, 58.363554966504815, 271
-__main__:INFO [2025-11-14 16:45:47,826] worker, report, 2, 379.9482519187742, 4965
-__main__:INFO [2025-11-14 16:45:48,476] worker, report, 1, 63.876151079315584, 335
-__main__:INFO [2025-11-14 16:45:57,850] worker, report, 2, 379.07900600554984, 5345
-__main__:INFO [2025-11-14 16:45:58,585] worker, report, 1, 67.26363683702509, 403
-__main__:INFO [2025-11-14 16:46:07,865] worker, report, 2, 379.44710945857616, 5725
-__main__:INFO [2025-11-14 16:46:08,747] worker, report, 1, 57.074727065225154, 461
-__main__:INFO [2025-11-14 16:46:17,878] worker, report, 2, 381.4748143748936, 6107
-__main__:INFO [2025-11-14 16:46:18,759] worker, report, 1, 56.93309285450241, 518
-__main__:INFO [2025-11-14 16:46:27,884] worker, report, 2, 380.7790479548186, 6488
-__main__:INFO [2025-11-14 16:46:28,770] worker, report, 1, 54.9401452556263, 573
-__main__:INFO [2025-11-14 16:46:37,900] worker, report, 2, 379.40154964630483, 6868
-__main__:INFO [2025-11-14 16:46:38,930] worker, report, 1, 59.05283526926742, 633
-__main__:INFO [2025-11-14 16:46:47,924] worker, report, 2, 380.07930332716353, 7249
-__main__:INFO [2025-11-14 16:46:48,938] worker, report, 1, 58.95603778272408, 692
-__main__:INFO [2025-11-14 16:46:57,951] worker, report, 2, 378.9957160741893, 7629
-__main__:INFO [2025-11-14 16:46:59,058] worker, report, 1, 64.23008200150564, 757
-__main__:INFO [2025-11-14 16:47:07,959] worker, report, 2, 378.6731765510762, 8008
-__main__:INFO [2025-11-14 16:47:09,164] worker, report, 1, 69.26189248756376, 827
-__main__:INFO [2025-11-14 16:47:17,969] worker, report, 2, 378.6182858268148, 8387
-__main__:INFO [2025-11-14 16:47:19,179] worker, report, 1, 63.90871194005602, 891
-__main__:INFO [2025-11-14 16:47:27,994] worker, report, 2, 380.07317437469857, 8768
-__main__:INFO [2025-11-14 16:47:29,234] worker, report, 1, 63.644540504553454, 955
-__main__:INFO [2025-11-14 16:47:37,999] worker, report, 2, 379.7987864295661, 9148
-__main__:INFO [2025-11-14 16:47:39,305] worker, report, 1, 58.5881318185956, 1014
-__main__:INFO [2025-11-14 16:47:48,011] worker, report, 2, 381.5351866491461, 9530
-__main__:INFO [2025-11-14 16:47:49,363] worker, report, 1, 61.638507683894275, 1076
-__main__:INFO [2025-11-14 16:47:58,029] worker, report, 2, 373.34738373438705, 9904
-__main__:INFO [2025-11-14 16:47:59,471] worker, report, 1, 69.252768247046, 1146
-__main__:INFO [2025-11-14 16:48:08,037] worker, report, 2, 377.709876082474, 10282
-__main__:INFO [2025-11-14 16:48:09,537] worker, report, 1, 58.61748365488623, 1205
-__main__:INFO [2025-11-14 16:48:18,056] worker, report, 2, 380.2422811960067, 10663
-__main__:INFO [2025-11-14 16:48:19,646] worker, report, 1, 59.349433589344706, 1265
-__main__:INFO [2025-11-14 16:48:28,079] worker, report, 2, 380.14073936755136, 11044
-__main__:INFO [2025-11-14 16:48:29,711] worker, report, 1, 64.58307058362794, 1330
-__main__:INFO [2025-11-14 16:48:38,104] worker, report, 2, 380.061477483062, 11425
-__main__:INFO [2025-11-14 16:48:39,873] worker, report, 1, 59.04004522415573, 1390
-__main__:INFO [2025-11-14 16:48:48,114] worker, report, 2, 377.59933618409934, 11803
-__main__:INFO [2025-11-14 16:48:49,988] worker, report, 1, 60.307703650914526, 1451
-__main__:INFO [2025-11-14 16:48:58,132] worker, report, 2, 379.3139021753684, 12183
-__main__:INFO [2025-11-14 16:49:00,150] worker, report, 1, 58.06024796347757, 1510
-__main__:INFO [2025-11-14 16:49:08,136] worker, report, 2, 378.8618347495954, 12562
-__main__:INFO [2025-11-14 16:49:10,318] worker, report, 1, 59.99416923908992, 1571
-__main__:INFO [2025-11-14 16:49:18,148] worker, report, 2, 377.5613620269573, 12940
-__main__:INFO [2025-11-14 16:49:20,379] worker, report, 1, 50.6896625265866, 1622
-__main__:INFO [2025-11-14 16:49:28,162] worker, report, 2, 379.45792293961773, 13320
-__main__:INFO [2025-11-14 16:49:30,497] worker, report, 1, 53.37068510955389, 1676
-__main__:INFO [2025-11-14 16:49:38,167] worker, report, 2, 379.79721168147074, 13700
-__main__:INFO [2025-11-14 16:49:40,606] worker, report, 1, 59.35370565375005, 1736
-__main__:INFO [2025-11-14 16:49:48,199] worker, report, 2, 376.8263169195714, 14078
-__main__:INFO [2025-11-14 16:49:50,724] worker, report, 1, 57.321625726423754, 1794
-__main__:INFO [2025-11-14 16:49:58,210] worker, report, 2, 377.5538004795082, 14456
-__main__:INFO [2025-11-14 16:50:00,835] worker, report, 1, 58.35542520079962, 1853
-__main__:INFO [2025-11-14 16:50:08,221] worker, report, 2, 381.59737753045005, 14838
-__main__:INFO [2025-11-14 16:50:10,842] worker, report, 1, 53.957682181468975, 1907
-__main__:INFO [2025-11-14 16:50:18,240] worker, report, 2, 378.2720189310052, 15217
-__main__:INFO [2025-11-14 16:50:20,853] worker, report, 1, 66.93051156862337, 1974
-__main__:INFO [2025-11-14 16:50:28,256] worker, report, 2, 378.4156995784807, 15596
-__main__:INFO [2025-11-14 16:50:30,964] worker, report, 1, 64.28322653838777, 2039
-__main__:INFO [2025-11-14 16:50:38,258] worker, report, 2, 377.8970003483776, 15974
-__main__:INFO [2025-11-14 16:50:41,126] worker, report, 1, 63.9629811603833, 2104
-__main__:INFO [2025-11-14 16:50:48,285] worker, report, 2, 380.98066446431045, 16356
-__main__:INFO [2025-11-14 16:50:51,237] worker, report, 1, 59.34095287249382, 2164
-__main__:INFO [2025-11-14 16:50:58,311] worker, report, 2, 380.0021273063743, 16737
-__main__:INFO [2025-11-14 16:51:01,300] worker, report, 1, 64.59572383655862, 2229
-__main__:INFO [2025-11-14 16:51:08,337] worker, report, 2, 377.04170568106844, 17115
-__main__:INFO [2025-11-14 16:51:11,317] worker, report, 1, 63.89229277484564, 2293
-__main__:INFO [2025-11-14 16:51:18,362] worker, report, 2, 380.0391071492655, 17496
-__main__:INFO [2025-11-14 16:51:21,377] worker, report, 1, 59.63912978966928, 2353
-__main__:INFO [2025-11-14 16:51:28,371] worker, report, 2, 376.6787416470957, 17873
-__main__:INFO [2025-11-14 16:51:31,491] worker, report, 1, 59.328369213542814, 2413
-__main__:INFO [2025-11-14 16:51:38,387] worker, report, 2, 379.379685905947, 18253
-__main__:INFO [2025-11-14 16:51:41,701] worker, report, 1, 49.948879744740104, 2464
-__main__:INFO [2025-11-14 16:51:48,413] worker, report, 2, 382.98343256637935, 18637
-__main__:INFO [2025-11-14 16:51:51,765] worker, report, 1, 60.61320910382633, 2525
-__main__:INFO [2025-11-14 16:51:58,421] worker, report, 2, 379.71975743552645, 19017
-__main__:INFO [2025-11-14 16:52:01,927] worker, report, 1, 61.009297690364804, 2587
-__main__:INFO [2025-11-14 16:52:08,449] worker, report, 2, 380.9439063908762, 19399
-__main__:INFO [2025-11-14 16:52:11,938] worker, report, 1, 57.93891575682719, 2645
-__main__:INFO [2025-11-14 16:52:18,462] worker, report, 2, 379.50777048534934, 19779
-__main__:INFO [2025-11-14 16:52:21,946] worker, report, 1, 56.95118629581131, 2702
-__main__:INFO [2025-11-14 16:52:28,473] worker, report, 2, 379.57185877231313, 20159
-__main__:INFO [2025-11-14 16:52:32,063] worker, report, 1, 61.283433222259056, 2764
-__main__:INFO [2025-11-14 16:52:38,493] worker, report, 2, 380.2173565460501, 20540
-__main__:INFO [2025-11-14 16:52:42,177] worker, report, 1, 59.32387564368953, 2824
-__main__:INFO [2025-11-14 16:52:48,500] worker, report, 2, 379.7519115893969, 20920
-__main__:INFO [2025-11-14 16:52:52,180] worker, report, 1, 57.982164242671516, 2882
-__main__:INFO [2025-11-14 16:52:58,522] worker, report, 2, 381.15633697480996, 21302
-__main__:INFO [2025-11-14 16:53:02,252] worker, report, 1, 62.552626037701145, 2945
-__main__:INFO [2025-11-14 16:53:08,530] worker, report, 2, 379.68355660228383, 21682
-__main__:INFO [2025-11-14 16:53:12,355] worker, report, 1, 60.37533902533674, 3006
-__main__:INFO [2025-11-14 16:53:18,537] worker, report, 2, 378.7536022474545, 22061
-__main__:INFO [2025-11-14 16:53:22,366] worker, report, 1, 58.9357388461911, 3065
-__main__:INFO [2025-11-14 16:53:28,550] worker, report, 2, 378.497818348568, 22440
-__main__:INFO [2025-11-14 16:53:32,438] worker, report, 1, 63.54662902791637, 3129
-__main__:INFO [2025-11-14 16:53:38,558] worker, report, 2, 379.713777761514, 22820
-__main__:INFO [2025-11-14 16:53:42,539] worker, report, 1, 68.31018553486672, 3198
-__main__:INFO [2025-11-14 16:53:48,576] worker, report, 2, 379.2988543968689, 23200
-__main__:INFO [2025-11-14 16:53:52,560] worker, report, 1, 65.86010217801456, 3264
-__main__:INFO [2025-11-14 16:53:58,591] worker, report, 2, 379.43084071220756, 23580
-__main__:INFO [2025-11-14 16:54:02,629] worker, report, 1, 70.513807734125, 3335
-__main__:INFO [2025-11-14 16:54:08,594] worker, report, 2, 375.9059496632632, 23956
-__main__:INFO [2025-11-14 16:54:12,777] worker, report, 1, 67.00802087023858, 3403
-__main__:INFO [2025-11-14 16:54:18,612] worker, report, 2, 377.3113981343986, 24334
-__main__:INFO [2025-11-14 16:54:22,789] worker, report, 1, 71.91180212676512, 3475
-__main__:INFO [2025-11-14 16:54:28,628] worker, report, 2, 376.3961048250652, 24711
-__main__:INFO [2025-11-14 16:54:32,855] worker, report, 1, 60.60188430311688, 3536
-__main__:INFO [2025-11-14 16:54:38,649] worker, report, 2, 372.2319301455884, 25084
-__main__:INFO [2025-11-14 16:54:42,872] worker, report, 1, 51.910329363504076, 3588
-__main__:INFO [2025-11-14 16:54:48,669] worker, report, 2, 379.2241116252156, 25464
-__main__:INFO [2025-11-14 16:54:52,930] worker, report, 1, 57.663561492496505, 3646
-__main__:INFO [2025-11-14 16:54:58,674] worker, report, 2, 379.82367642393945, 25844
-__main__:INFO [2025-11-14 16:55:02,988] worker, report, 1, 62.639278268944636, 3709
-__main__:INFO [2025-11-14 16:55:08,680] worker, report, 2, 380.761782409377, 26225
-__main__:INFO [2025-11-14 16:55:12,998] worker, report, 1, 60.939078414511705, 3770
-__main__:INFO [2025-11-14 16:55:18,695] worker, report, 2, 376.42657891734206, 26602
-__main__:INFO [2025-11-14 16:55:23,161] worker, report, 1, 58.0540219435833, 3829
-__main__:INFO [2025-11-14 16:55:28,720] worker, report, 2, 378.06303228989833, 26981
-__main__:INFO [2025-11-14 16:55:33,219] worker, report, 1, 49.71116398870441, 3879
-__main__:INFO [2025-11-14 16:55:38,740] worker, report, 2, 381.2240190356929, 27363
-__main__:INFO [2025-11-14 16:55:43,339] worker, report, 1, 63.24436900834925, 3943
-__main__:INFO [2025-11-14 16:55:48,744] worker, report, 2, 375.8750310585949, 27739
-__main__:INFO [2025-11-14 16:55:53,343] worker, report, 1, 59.97057451192247, 4003
-__main__:INFO [2025-11-14 16:55:58,747] worker, report, 2, 379.8601936862484, 28119
-__main__:INFO [2025-11-14 16:56:03,361] worker, report, 1, 58.89962372293254, 4062
-__main__:INFO [2025-11-14 16:56:08,768] worker, report, 2, 379.2048035027484, 28499
-__main__:INFO [2025-11-14 16:56:13,423] worker, report, 1, 56.648401536303965, 4119
-__main__:INFO [2025-11-14 16:56:18,793] worker, report, 2, 380.05701224445687, 28880
-__main__:INFO [2025-11-14 16:56:23,537] worker, report, 1, 61.29578960588062, 4181
-__main__:INFO [2025-11-14 16:56:28,800] worker, report, 2, 380.7267027004979, 29261
-__main__:INFO [2025-11-14 16:56:33,690] worker, report, 1, 60.08466346288767, 4242
-__main__:INFO [2025-11-14 16:56:38,812] worker, report, 2, 375.5502856100785, 29637
-__main__:INFO [2025-11-14 16:56:43,753] worker, report, 1, 56.64210295379603, 4299
-__main__:INFO [2025-11-14 16:56:48,829] worker, report, 2, 379.3592964686573, 30017
-__main__:INFO [2025-11-14 16:56:53,869] worker, report, 1, 49.425599266112506, 4349
-__main__:INFO [2025-11-14 16:56:58,836] worker, report, 2, 382.75029953846285, 30400
-__main__:INFO [2025-11-14 16:57:03,883] worker, report, 1, 53.92784812323733, 4403
-__main__:INFO [2025-11-14 16:57:08,860] worker, report, 2, 381.0808204545083, 30782
-__main__:INFO [2025-11-14 16:57:13,988] worker, report, 1, 54.42392929794846, 4458
-__main__:INFO [2025-11-14 16:57:18,883] worker, report, 2, 377.11699519481436, 31160
-__main__:INFO [2025-11-14 16:57:24,005] worker, report, 1, 52.91048003898891, 4511
-__main__:INFO [2025-11-14 16:57:28,893] worker, report, 2, 379.64489392093884, 31540
-__main__:INFO [2025-11-14 16:57:34,064] worker, report, 1, 58.65741879273119, 4570
-__main__:INFO [2025-11-14 16:57:38,913] worker, report, 2, 380.24735699706326, 31921
-__main__:INFO [2025-11-14 16:57:44,149] worker, report, 1, 64.45271410634577, 4635
-__main__:INFO [2025-11-14 16:57:48,927] worker, report, 2, 379.44462524548004, 32301
-__main__:INFO [2025-11-14 16:57:54,152] worker, report, 1, 66.97970952536514, 4702
-__main__:INFO [2025-11-14 16:57:58,938] worker, report, 2, 375.58883435920626, 32677
-__main__:INFO [2025-11-14 16:58:04,218] worker, report, 1, 56.62613260399748, 4759
-__main__:INFO [2025-11-14 16:58:08,965] worker, report, 2, 380.97556428807576, 33059
-__main__:INFO [2025-11-14 16:58:14,330] worker, report, 1, 57.35391274774979, 4817
-__main__:INFO [2025-11-14 16:58:18,980] worker, report, 2, 379.4459893002806, 33439
-__main__:INFO [2025-11-14 16:58:24,391] worker, report, 1, 62.62254510810897, 4880
-__main__:INFO [2025-11-14 16:58:28,996] worker, report, 2, 379.36232133528944, 33819
-__main__:INFO [2025-11-14 16:58:34,509] worker, report, 1, 60.28742524734034, 4941
-__main__:INFO [2025-11-14 16:58:39,014] worker, report, 2, 377.33830238631214, 34197
-__main__:INFO [2025-11-14 16:58:44,522] worker, report, 1, 62.91965049934278, 5004
-__main__:INFO [2025-11-14 16:58:49,028] worker, report, 2, 378.45112323099937, 34576
-__main__:INFO [2025-11-14 16:58:54,631] worker, report, 1, 53.416853517923, 5058
-__main__:INFO [2025-11-14 16:58:59,038] worker, report, 2, 379.6286443793716, 34956
-__main__:INFO [2025-11-14 16:59:04,702] worker, report, 1, 54.61308767787266, 5113
-__main__:INFO [2025-11-14 16:59:09,046] worker, report, 2, 378.69665833401564, 35335
-__main__:INFO [2025-11-14 16:59:14,811] worker, report, 1, 60.33842432694672, 5174
-__main__:INFO [2025-11-14 16:59:19,057] worker, report, 2, 377.6018093102981, 35713
-__main__:INFO [2025-11-14 16:59:24,968] worker, report, 1, 55.133913466892594, 5230
-__main__:INFO [2025-11-14 16:59:29,062] worker, report, 2, 377.8047789818079, 36091
-__main__:INFO [2025-11-14 16:59:34,980] worker, report, 1, 49.93999895174086, 5280
-__main__:INFO [2025-11-14 16:59:39,088] worker, report, 2, 382.0027663493477, 36474
-__main__:INFO [2025-11-14 16:59:45,099] worker, report, 1, 63.248280658605665, 5344
-__main__:INFO [2025-11-14 16:59:49,092] worker, report, 2, 375.83428289347097, 36850
-__main__:INFO [2025-11-14 16:59:55,259] worker, report, 1, 57.09032199182749, 5402
-__main__:INFO [2025-11-14 16:59:59,097] worker, report, 2, 380.80997198310837, 37231
-__main__:INFO [2025-11-14 17:00:05,418] worker, report, 1, 52.16666129663861, 5455
-__main__:INFO [2025-11-14 17:00:09,102] worker, report, 2, 380.8459565245524, 37612
-__main__:INFO [2025-11-14 17:00:15,586] worker, report, 1, 54.09146593872761, 5510
-__main__:INFO [2025-11-14 17:00:19,104] worker, report, 2, 381.8870628564913, 37994
-__main__:INFO [2025-11-14 17:00:25,621] worker, report, 1, 60.78859883803577, 5571
-__main__:INFO [2025-11-14 17:00:29,110] worker, report, 2, 377.7754767636117, 38372
-__main__:INFO [2025-11-14 17:00:35,625] worker, report, 1, 64.972578416273, 5636
-__main__:INFO [2025-11-14 17:00:39,129] worker, report, 2, 378.3011766632112, 38751
-__main__:INFO [2025-11-14 17:00:45,644] worker, report, 1, 54.897930495409405, 5691
-__main__:INFO [2025-11-14 17:00:49,154] worker, report, 2, 380.0364951890608, 39132
-__main__:INFO [2025-11-14 17:00:55,698] worker, report, 1, 57.691064321946364, 5749
-__main__:INFO [2025-11-14 17:00:59,174] worker, report, 2, 378.237807762335, 39511
-__main__:INFO [2025-11-14 17:01:05,710] worker, report, 1, 62.923246404348866, 5812
-__main__:INFO [2025-11-14 17:01:09,193] worker, report, 2, 375.319087727986, 39887
-__main__:INFO [2025-11-14 17:01:15,829] worker, report, 1, 56.329310771450025, 5869
-__main__:INFO [2025-11-14 17:01:19,198] worker, report, 2, 379.80992769283597, 40267
-__main__:INFO [2025-11-14 17:01:25,836] worker, report, 1, 58.9577247245052, 5928
-__main__:INFO [2025-11-14 17:01:29,228] worker, report, 2, 370.8784966115419, 40639
-__main__:INFO [2025-11-14 17:01:35,899] worker, report, 1, 52.668395237703635, 5981
-__main__:INFO [2025-11-14 17:01:39,253] worker, report, 2, 381.0539572078712, 41021
-__main__:INFO [2025-11-14 17:01:45,910] worker, report, 1, 55.93916489916538, 6037
-__main__:INFO [2025-11-14 17:01:49,271] worker, report, 2, 374.3190813715342, 41396
-__main__:INFO [2025-11-14 17:01:56,028] worker, report, 1, 49.41787628201758, 6087
-__main__:INFO [2025-11-14 17:01:59,282] worker, report, 2, 382.57578576459076, 41779
-__main__:INFO [2025-11-14 17:02:06,136] worker, report, 1, 58.36459010176259, 6146
-__main__:INFO [2025-11-14 17:02:09,286] worker, report, 2, 377.8284041101958, 42157
-__main__:INFO [2025-11-14 17:02:16,253] worker, report, 1, 61.288183643447915, 6208
-__main__:INFO [2025-11-14 17:02:19,294] worker, report, 2, 376.71186415400683, 42534
-__main__:INFO [2025-11-14 17:02:26,315] worker, report, 1, 56.6458231489855, 6265
-__main__:INFO [2025-11-14 17:02:29,304] worker, report, 2, 377.62514822372685, 42912
-__main__:INFO [2025-11-14 17:02:36,476] worker, report, 1, 57.08001683941647, 6323
-__main__:INFO [2025-11-14 17:02:39,316] worker, report, 2, 378.55594652726313, 43291
-__main__:INFO [2025-11-14 17:02:46,693] worker, report, 1, 47.96169316827258, 6372
-__main__:INFO [2025-11-14 17:02:49,322] worker, report, 2, 380.76105661937527, 43672
-__main__:INFO [2025-11-14 17:02:56,710] worker, report, 1, 52.90999771102218, 6425
-__main__:INFO [2025-11-14 17:02:59,339] worker, report, 2, 379.3770129408047, 44052
-__main__:INFO [2025-11-14 17:03:06,820] worker, report, 1, 58.35535777188988, 6484
-__main__:INFO [2025-11-14 17:03:09,351] worker, report, 2, 377.5130668421707, 44430
-__main__:INFO [2025-11-14 17:03:16,829] worker, report, 1, 56.95318879531551, 6541
-__main__:INFO [2025-11-14 17:03:19,380] worker, report, 2, 376.92189638644254, 44808
-__main__:INFO [2025-11-14 17:03:26,947] worker, report, 1, 56.33261567615493, 6598
-__main__:INFO [2025-11-14 17:03:29,385] worker, report, 2, 378.8056345924839, 45187
-__main__:INFO [2025-11-14 17:03:37,008] worker, report, 1, 53.66998168690472, 6652
-__main__:INFO [2025-11-14 17:03:39,408] worker, report, 2, 380.1412638519119, 45568
-__main__:INFO [2025-11-14 17:03:47,070] worker, report, 1, 66.59134863832674, 6719
-__main__:INFO [2025-11-14 17:03:49,429] worker, report, 2, 376.20667762717983, 45945
-__main__:INFO [2025-11-14 17:03:57,146] worker, report, 1, 57.56125283024118, 6777
-__main__:INFO [2025-11-14 17:03:59,456] worker, report, 2, 379.9525248907651, 46326
-__main__:INFO [2025-11-14 17:04:07,151] worker, report, 1, 61.967461314964275, 6839
-__main__:INFO [2025-11-14 17:04:09,468] worker, report, 2, 376.5661005241339, 46703
-__main__:INFO [2025-11-14 17:04:17,274] worker, report, 1, 53.3443583602276, 6893
-__main__:INFO [2025-11-14 17:04:19,475] worker, report, 2, 379.7256830168864, 47083
-__main__:INFO [2025-11-14 17:04:27,388] worker, report, 1, 58.33734469867989, 6952
-__main__:INFO [2025-11-14 17:04:29,494] worker, report, 2, 376.28496684009815, 47460
-__main__:INFO [2025-11-14 17:04:37,393] worker, report, 1, 56.97188694133699, 7009
-__main__:INFO [2025-11-14 17:04:39,521] worker, report, 2, 378.99696875763004, 47840
-__main__:INFO [2025-11-14 17:04:47,555] worker, report, 1, 55.10533500275244, 7065
-__main__:INFO [2025-11-14 17:04:49,548] worker, report, 2, 379.9651456249875, 48221
-__main__:INFO [2025-11-14 17:04:57,622] worker, report, 1, 53.643609200350454, 7119
-__main__:INFO [2025-11-14 17:04:59,574] worker, report, 2, 380.0033833462036, 48602
-__main__:INFO [2025-11-14 17:05:07,732] worker, report, 1, 52.422603252653246, 7172
-__main__:INFO [2025-11-14 17:05:09,590] worker, report, 2, 379.39501103108427, 48982
-__main__:INFO [2025-11-14 17:05:17,753] worker, report, 1, 57.87735691718851, 7230
-__main__:INFO [2025-11-14 17:05:19,619] worker, report, 2, 377.9149293613862, 49361
-__main__:INFO [2025-11-14 17:05:27,928] worker, report, 1, 49.14098896324645, 7280
-__main__:INFO [2025-11-14 17:05:29,646] worker, report, 2, 380.9560707343596, 49743
-__main__:INFO [2025-11-14 17:05:38,037] worker, report, 1, 55.39725838069152, 7336
-__main__:INFO [2025-11-14 17:05:39,657] worker, report, 2, 371.5965360105057, 50115
-__main__:INFO [2025-11-14 17:05:48,195] worker, report, 1, 54.14245928737334, 7391
-__main__:INFO [2025-11-14 17:05:49,677] worker, report, 2, 381.2354755801678, 50497
-__main__:INFO [2025-11-14 17:05:58,257] worker, report, 1, 52.671789624194844, 7444
-__main__:INFO [2025-11-14 17:05:59,702] worker, report, 2, 381.0474232323603, 50879
-__main__:INFO [2025-11-14 17:06:08,277] worker, report, 1, 57.888526427685946, 7502
-__main__:INFO [2025-11-14 17:06:09,728] worker, report, 2, 380.02485477875666, 51260
-__main__:INFO [2025-11-14 17:06:18,281] worker, report, 1, 56.97276535164593, 7559
-__main__:INFO [2025-11-14 17:06:19,732] worker, report, 2, 375.8488917383818, 51636
-__main__:INFO [2025-11-14 17:06:28,291] worker, report, 1, 54.944000218740676, 7614
-__main__:INFO [2025-11-14 17:06:29,750] worker, report, 2, 379.292183928003, 52016
-__main__:INFO [2025-11-14 17:06:38,459] worker, report, 1, 59.9938794423666, 7675
-__main__:INFO [2025-11-14 17:06:39,766] worker, report, 2, 377.40858045179, 52394
-__main__:INFO [2025-11-14 17:06:48,524] worker, report, 1, 50.67023965603187, 7726
-__main__:INFO [2025-11-14 17:06:49,785] worker, report, 2, 380.27142591984466, 52775
-__main__:INFO [2025-11-14 17:06:58,576] worker, report, 1, 50.73577095033934, 7777
-__main__:INFO [2025-11-14 17:06:59,791] worker, report, 2, 378.79561511121796, 53154
-__main__:INFO [2025-11-14 17:07:08,598] worker, report, 1, 49.88987910729043, 7827
-__main__:INFO [2025-11-14 17:07:09,812] worker, report, 2, 380.20591310991426, 53535
-__main__:INFO [2025-11-14 17:07:18,705] worker, report, 1, 54.41903521833763, 7882
-__main__:INFO [2025-11-14 17:07:19,815] worker, report, 2, 375.87596275328474, 53911
-__main__:INFO [2025-11-14 17:07:28,772] worker, report, 1, 47.68138321314065, 7930
-__main__:INFO [2025-11-14 17:07:29,823] worker, report, 2, 380.6777905882913, 54292
-__main__:INFO [2025-11-14 17:07:38,796] worker, report, 1, 53.871487155192206, 7984
-__main__:INFO [2025-11-14 17:07:39,833] worker, report, 2, 378.6447461116556, 54671
-__main__:INFO [2025-11-14 17:07:48,799] worker, report, 1, 57.980709056976075, 8042
-__main__:INFO [2025-11-14 17:07:49,846] worker, report, 2, 376.5028171174125, 55048
-__main__:INFO [2025-11-14 17:07:58,812] worker, report, 1, 57.92535159339128, 8100
-__main__:INFO [2025-11-14 17:07:59,874] worker, report, 2, 379.9238264566978, 55429
-__main__:INFO [2025-11-14 17:08:08,831] worker, report, 1, 55.895418908732374, 8156
-__main__:INFO [2025-11-14 17:08:09,899] worker, report, 2, 379.05420449454374, 55809
-__main__:INFO [2025-11-14 17:08:18,895] worker, report, 1, 59.61579876620539, 8216
-__main__:INFO [2025-11-14 17:08:19,921] worker, report, 2, 376.19744979351464, 56186
-__main__:INFO [2025-11-14 17:08:29,105] worker, report, 1, 50.93051722925264, 8268
-__main__:INFO [2025-11-14 17:08:29,943] worker, report, 2, 380.13600098824, 56567
-__main__:INFO [2025-11-14 17:08:39,164] worker, report, 1, 51.69421771043789, 8320
-__main__:INFO [2025-11-14 17:08:39,968] worker, report, 2, 380.05309846775583, 56948
-__main__:INFO [2025-11-14 17:08:49,274] worker, report, 1, 48.471200656971526, 8369
-__main__:INFO [2025-11-14 17:08:49,987] worker, report, 2, 377.28851098858945, 57326
-__main__:INFO [2025-11-14 17:08:59,285] worker, report, 1, 42.94906593588074, 8412
-__main__:INFO [2025-11-14 17:08:59,991] worker, report, 2, 379.84406149637925, 57706
-__main__:INFO [2025-11-14 17:09:09,446] worker, report, 1, 47.243129584492074, 8460
-__main__:INFO [2025-11-14 17:09:10,006] worker, report, 2, 379.43446289425293, 58086
-__main__:INFO [2025-11-14 17:09:19,510] worker, report, 1, 42.72363660948122, 8503
-__main__:INFO [2025-11-14 17:09:20,021] worker, report, 2, 381.4241676397534, 58468
-__main__:INFO [2025-11-14 17:09:29,529] worker, report, 1, 58.89075952141179, 8562
-__main__:INFO [2025-11-14 17:09:30,027] worker, report, 2, 381.7878745882653, 58850
-__main__:INFO [2025-11-14 17:09:39,686] worker, report, 1, 65.96043106948224, 8629
-__main__:INFO [2025-11-14 17:09:40,042] worker, report, 2, 379.4201642587505, 59230
-__main__:INFO [2025-11-14 17:09:49,798] worker, report, 1, 66.26336560855705, 8696
-__main__:INFO [2025-11-14 17:09:50,046] worker, report, 2, 375.839101626663, 59606
-__main__:INFO [2025-11-14 17:09:59,911] worker, report, 1, 60.31713697377564, 8757
-__main__:INFO [2025-11-14 17:10:00,058] worker, report, 2, 376.57014500135483, 59983
-__main__:INFO [2025-11-14 17:10:10,075] worker, report, 2, 379.3507638958755, 60363
-__main__:INFO [2025-11-14 17:10:10,082] worker, report, 1, 51.126600567525834, 8809
-__main__:INFO [2025-11-14 17:10:20,078] worker, report, 2, 379.89498847731574, 60743
-__main__:INFO [2025-11-14 17:10:20,241] worker, report, 1, 53.15192330397035, 8863
-__main__:INFO [2025-11-14 17:10:30,089] worker, report, 2, 380.5534944875069, 61124
-__main__:INFO [2025-11-14 17:10:30,353] worker, report, 1, 48.458915815709695, 8912
-__main__:INFO [2025-11-14 17:10:40,118] worker, report, 2, 380.9234379907611, 61506
-__main__:INFO [2025-11-14 17:10:40,515] worker, report, 1, 51.16875825773913, 8964
-__main__:INFO [2025-11-14 17:10:50,129] worker, report, 2, 378.56441170993963, 61885
-__main__:INFO [2025-11-14 17:10:50,622] worker, report, 1, 57.38948120250431, 9022
-__main__:INFO [2025-11-14 17:11:00,145] worker, report, 2, 377.4195862257306, 62263
-__main__:INFO [2025-11-14 17:11:00,638] worker, report, 1, 62.89727672688797, 9085
-__main__:INFO [2025-11-14 17:11:10,150] worker, report, 2, 375.797206068941, 62639
-__main__:INFO [2025-11-14 17:11:10,751] worker, report, 1, 68.23239241780512, 9154
-__main__:INFO [2025-11-14 17:11:20,158] worker, report, 2, 375.67964748687706, 63015
-__main__:INFO [2025-11-14 17:11:20,810] worker, report, 1, 60.64144189480614, 9215
-__main__:INFO [2025-11-14 17:11:30,162] worker, report, 2, 379.8555856426082, 63395
-__main__:INFO [2025-11-14 17:11:30,971] worker, report, 1, 51.17278730771856, 9267
-__main__:INFO [2025-11-14 17:11:40,166] worker, report, 2, 381.8446148899331, 63777
-__main__:INFO [2025-11-14 17:11:41,183] worker, report, 1, 43.086308763719465, 9311
-__main__:INFO [2025-11-14 17:11:50,190] worker, report, 2, 383.10265119400253, 64161
-__main__:INFO [2025-11-14 17:11:51,240] worker, report, 1, 52.70176781200932, 9364
-__main__:INFO [2025-11-14 17:12:00,216] worker, report, 2, 376.0112266958138, 64538
-__main__:INFO [2025-11-14 17:12:01,357] worker, report, 1, 55.35267012429246, 9420
-__main__:INFO [2025-11-14 17:12:10,224] worker, report, 2, 375.71865245255873, 64914
-__main__:INFO [2025-11-14 17:12:11,473] worker, report, 1, 59.31375816353553, 9480
-__main__:INFO [2025-11-14 17:12:20,243] worker, report, 2, 380.2658789392627, 65295
-__main__:INFO [2025-11-14 17:12:21,587] worker, report, 1, 57.34667132443572, 9538
-__main__:INFO [2025-11-14 17:12:30,267] worker, report, 2, 378.08139370469416, 65674
-__main__:INFO [2025-11-14 17:12:31,591] worker, report, 1, 56.975749705225525, 9595
-__main__:INFO [2025-11-14 17:12:40,271] worker, report, 2, 379.8368106048799, 66054
-__main__:INFO [2025-11-14 17:12:41,603] worker, report, 1, 53.93465429955624, 9649
-__main__:INFO [2025-11-14 17:12:50,288] worker, report, 2, 379.367269579329, 66434
-__main__:INFO [2025-11-14 17:12:51,666] worker, report, 1, 59.62404603465336, 9709
-__main__:INFO [2025-11-14 17:13:00,295] worker, report, 2, 377.759427736419, 66812
-__main__:INFO [2025-11-14 17:13:01,700] worker, report, 1, 58.79971414659748, 9768
-__main__:INFO [2025-11-14 17:13:10,320] worker, report, 2, 380.0362782804854, 67193
-__main__:INFO [2025-11-14 17:13:11,762] worker, report, 1, 55.65595726206015, 9824
-__main__:INFO [2025-11-14 17:13:20,328] worker, report, 2, 377.690701479568, 67571
-__main__:INFO [2025-11-14 17:13:21,889] worker, report, 1, 55.2986493090689, 9880
-__main__:INFO [2025-11-14 17:13:30,350] worker, report, 2, 380.1739022861871, 67952
-__main__:INFO [2025-11-14 17:13:31,955] worker, report, 1, 52.6509809306854, 9933
-__main__:INFO [2025-11-14 17:13:40,372] worker, report, 2, 380.14327137438755, 68333
-__main__:INFO [2025-11-14 17:13:42,076] worker, report, 1, 52.367067379037586, 9986
-__main__:INFO [2025-11-14 17:13:50,385] worker, report, 2, 375.51350621189954, 68709
-__main__:INFO [2025-11-14 17:13:52,192] worker, report, 1, 57.33526533067228, 10044
-__main__:INFO [2025-11-14 17:14:00,399] worker, report, 2, 380.4962101808504, 69090
-__main__:INFO [2025-11-14 17:14:02,353] worker, report, 1, 49.20701498046738, 10094
-__main__:INFO [2025-11-14 17:14:10,402] worker, report, 2, 379.8753494159219, 69470
-__main__:INFO [2025-11-14 17:14:12,417] worker, report, 1, 61.60668145292324, 10156
-__main__:INFO [2025-11-14 17:14:20,422] worker, report, 2, 374.23734814327844, 69845
-__main__:INFO [2025-11-14 17:14:22,522] worker, report, 1, 60.364699669199545, 10217
-__main__:INFO [2025-11-14 17:14:30,435] worker, report, 2, 378.50938126988126, 70224
-__main__:INFO [2025-11-14 17:14:32,532] worker, report, 1, 50.95000483157985, 10268
-__main__:INFO [2025-11-14 17:14:40,453] worker, report, 2, 379.30779084599675, 70604
-__main__:INFO [2025-11-14 17:14:42,751] worker, report, 1, 43.05663026403497, 10312
-__main__:INFO [2025-11-14 17:14:50,475] worker, report, 2, 378.17245382477284, 70983
-__main__:INFO [2025-11-14 17:14:52,862] worker, report, 1, 49.45289420302463, 10362
-__main__:INFO [2025-11-14 17:15:00,494] worker, report, 2, 383.29734826539095, 71367
-__main__:INFO [2025-11-14 17:15:03,023] worker, report, 1, 49.203828545274234, 10412
-__main__:INFO [2025-11-14 17:15:10,517] worker, report, 2, 377.1321374438743, 71745
-__main__:INFO [2025-11-14 17:15:13,136] worker, report, 1, 55.37428817132044, 10468
-__main__:INFO [2025-11-14 17:15:20,530] worker, report, 2, 378.4904465664323, 72124
-__main__:INFO [2025-11-14 17:15:23,298] worker, report, 1, 53.14141655499948, 10522
-__main__:INFO [2025-11-14 17:15:30,545] worker, report, 2, 379.4507500187126, 72504
-__main__:INFO [2025-11-14 17:15:33,362] worker, report, 1, 52.66211303323271, 10575
-__main__:INFO [2025-11-14 17:15:40,551] worker, report, 2, 379.77265997060437, 72884
-__main__:INFO [2025-11-14 17:15:43,430] worker, report, 1, 58.60125393700932, 10634
-__main__:INFO [2025-11-14 17:15:50,557] worker, report, 2, 379.7587430127545, 73264
-__main__:INFO [2025-11-14 17:15:53,437] worker, report, 1, 63.95948611195034, 10698
-__main__:INFO [2025-11-14 17:16:00,568] worker, report, 2, 377.5802357479884, 73642
-__main__:INFO [2025-11-14 17:16:03,547] worker, report, 1, 60.331601918858354, 10759
-__main__:INFO [2025-11-14 17:16:10,583] worker, report, 2, 379.43650435400707, 74022
-__main__:INFO [2025-11-14 17:16:13,663] worker, report, 1, 59.31297950110143, 10819
-__main__:INFO [2025-11-14 17:16:20,612] worker, report, 2, 374.9025643575979, 74398
-__main__:INFO [2025-11-14 17:16:23,673] worker, report, 1, 55.945557740098955, 10875
-__main__:INFO [2025-11-14 17:16:30,625] worker, report, 2, 372.5060522768621, 74771
-__main__:INFO [2025-11-14 17:16:33,782] worker, report, 1, 47.483255695610694, 10923
-__main__:INFO [2025-11-14 17:16:40,642] worker, report, 2, 373.386565174269, 75145
-__main__:INFO [2025-11-14 17:16:43,899] worker, report, 1, 41.512160575764746, 10965
-__main__:INFO [2025-11-14 17:16:50,651] worker, report, 2, 379.6433475774623, 75525
-__main__:INFO [2025-11-14 17:16:53,960] worker, report, 1, 55.65940479056949, 11021
-__main__:INFO [2025-11-14 17:17:00,662] worker, report, 2, 380.59386300753374, 75906
-__main__:INFO [2025-11-14 17:17:04,019] worker, report, 1, 53.68406771330638, 11075
-__main__:INFO [2025-11-14 17:17:10,682] worker, report, 2, 380.2295877626795, 76287
-__main__:INFO [2025-11-14 17:17:14,082] worker, report, 1, 57.640135317927395, 11133
-__main__:INFO [2025-11-14 17:17:20,702] worker, report, 2, 380.2325461706836, 76668
-__main__:INFO [2025-11-14 17:17:24,098] worker, report, 1, 57.90767198428447, 11191
-__main__:INFO [2025-11-14 17:17:30,724] worker, report, 2, 379.1991197104561, 77048
-__main__:INFO [2025-11-14 17:17:34,205] worker, report, 1, 63.320753730701455, 11255
-__main__:INFO [2025-11-14 17:17:40,730] worker, report, 2, 378.7537105393112, 77427
-__main__:INFO [2025-11-14 17:17:44,275] worker, report, 1, 58.588036108937445, 11314
-__main__:INFO [2025-11-14 17:17:50,755] worker, report, 2, 380.05985949986723, 77808
-__main__:INFO [2025-11-14 17:17:54,307] worker, report, 1, 58.813943222275, 11373
-__main__:INFO [2025-11-14 17:18:00,775] worker, report, 2, 379.2463725409854, 78188
-__main__:INFO [2025-11-14 17:18:04,375] worker, report, 1, 54.6264053907597, 11428
-__main__:INFO [2025-11-14 17:18:10,799] worker, report, 2, 374.0927080933857, 78563
-__main__:INFO [2025-11-14 17:18:14,487] worker, report, 1, 46.480924167652034, 11475
-__main__:INFO [2025-11-14 17:18:20,821] worker, report, 2, 377.1843911281167, 78941
-__main__:INFO [2025-11-14 17:18:24,595] worker, report, 1, 48.478552367671135, 11524
-__main__:INFO [2025-11-14 17:18:30,837] worker, report, 2, 379.38925831981294, 79321
-__main__:INFO [2025-11-14 17:18:34,719] worker, report, 1, 54.32276569517904, 11579
-__main__:INFO [2025-11-14 17:18:40,841] worker, report, 2, 379.8432920378346, 79701
-__main__:INFO [2025-11-14 17:18:44,834] worker, report, 1, 60.307241657400475, 11640
-__main__:INFO [2025-11-14 17:18:50,862] worker, report, 2, 379.1902244664268, 80081
-__main__:INFO [2025-11-14 17:18:54,990] worker, report, 1, 55.139653687017486, 11696
-__main__:INFO [2025-11-14 17:19:00,890] worker, report, 2, 381.9188582468932, 80464
-__main__:INFO [2025-11-14 17:19:05,105] worker, report, 1, 60.31030089696802, 11757
-__main__:INFO [2025-11-14 17:19:10,902] worker, report, 2, 376.55885476001873, 80841
-__main__:INFO [2025-11-14 17:19:15,167] worker, report, 1, 65.59345794359307, 11823
-__main__:INFO [2025-11-14 17:19:20,909] worker, report, 2, 374.72904247283657, 81216
-__main__:INFO [2025-11-14 17:19:25,176] worker, report, 1, 55.94818698341854, 11879
-__main__:INFO [2025-11-14 17:19:30,922] worker, report, 2, 380.51652320493133, 81597
-__main__:INFO [2025-11-14 17:19:35,242] worker, report, 1, 57.62096150811151, 11937
-__main__:INFO [2025-11-14 17:19:40,936] worker, report, 2, 377.468756182731, 81975
-__main__:INFO [2025-11-14 17:19:45,396] worker, report, 1, 52.1965610040102, 11990
-__main__:INFO [2025-11-14 17:19:50,941] worker, report, 2, 375.8307987934681, 82351
-__main__:INFO [2025-11-14 17:19:55,609] worker, report, 1, 44.059850477219754, 12035
-__main__:INFO [2025-11-14 17:20:00,958] worker, report, 2, 379.3569578734891, 82731
-__main__:INFO [2025-11-14 17:20:05,667] worker, report, 1, 47.72305114301404, 12083
-__main__:INFO [2025-11-14 17:20:10,966] worker, report, 2, 363.6924792819563, 83095
-__main__:INFO [2025-11-14 17:20:15,833] worker, report, 1, 43.280131463228216, 12127
-__main__:INFO [2025-11-14 17:20:20,994] worker, report, 2, 381.9544913007796, 83478
-__main__:INFO [2025-11-14 17:20:25,896] worker, report, 1, 51.67773615566721, 12179
-__main__:INFO [2025-11-14 17:20:31,023] worker, report, 2, 372.914651625921, 83852
-__main__:INFO [2025-11-14 17:20:36,002] worker, report, 1, 55.41006560690188, 12235
-__main__:INFO [2025-11-14 17:20:41,026] worker, report, 2, 378.861708336958, 84231
-__main__:INFO [2025-11-14 17:20:46,220] worker, report, 1, 46.97867760099332, 12283
-__main__:INFO [2025-11-14 17:20:51,054] worker, report, 2, 382.9571883831785, 84615
-__main__:INFO [2025-11-14 17:20:56,231] worker, report, 1, 55.936270081082235, 12339
-__main__:INFO [2025-11-14 17:21:01,059] worker, report, 2, 375.8015581867523, 84991
-__main__:INFO [2025-11-14 17:21:06,286] worker, report, 1, 58.67883431249186, 12398
-__main__:INFO [2025-11-14 17:21:11,085] worker, report, 2, 379.02634160099507, 85371
-__main__:INFO [2025-11-14 17:21:16,355] worker, report, 1, 49.65542179554961, 12448
-__main__:INFO [2025-11-14 17:21:21,102] worker, report, 2, 381.32233368324245, 85753
-__main__:INFO [2025-11-14 17:21:26,363] worker, report, 1, 53.9573801039971, 12502
-__main__:INFO [2025-11-14 17:21:31,120] worker, report, 2, 378.3175714221899, 86132
-__main__:INFO [2025-11-14 17:21:36,480] worker, report, 1, 47.44492220095849, 12550
-__main__:INFO [2025-11-14 17:21:41,131] worker, report, 2, 380.59304721399656, 86513
-__main__:INFO [2025-11-14 17:21:46,643] worker, report, 1, 45.260354381909146, 12596
-__main__:INFO [2025-11-14 17:21:51,152] worker, report, 2, 382.18725033298847, 86896
-__main__:INFO [2025-11-14 17:21:56,704] worker, report, 1, 58.643501595987395, 12655
-__main__:INFO [2025-11-14 17:22:01,178] worker, report, 2, 381.0328789180789, 87278
-__main__:INFO [2025-11-14 17:22:06,859] worker, report, 1, 57.11780092917117, 12713
-__main__:INFO [2025-11-14 17:22:11,184] worker, report, 2, 378.74703265731665, 87657
-__main__:INFO [2025-11-14 17:22:16,927] worker, report, 1, 62.57250590663978, 12776
-__main__:INFO [2025-11-14 17:22:21,216] worker, report, 2, 377.815489263364, 88036
-__main__:INFO [2025-11-14 17:22:27,036] worker, report, 1, 61.332239174622444, 12838
-__main__:INFO [2025-11-14 17:22:31,232] worker, report, 2, 379.3651656568736, 88416
-__main__:INFO [2025-11-14 17:22:37,160] worker, report, 1, 58.2777212591207, 12897
-__main__:INFO [2025-11-14 17:22:41,247] worker, report, 2, 375.46306585900095, 88792
-__main__:INFO [2025-11-14 17:22:47,362] worker, report, 1, 56.851729800685625, 12955
-__main__:INFO [2025-11-14 17:22:51,255] worker, report, 2, 381.69465730579896, 89174
-__main__:INFO [2025-11-14 17:22:57,428] worker, report, 1, 61.59316215476975, 13017
-__main__:INFO [2025-11-14 17:23:01,261] worker, report, 2, 379.7523187534375, 89554
-__main__:INFO [2025-11-14 17:23:07,490] worker, report, 1, 59.63027077962184, 13077
-__main__:INFO [2025-11-14 17:23:11,286] worker, report, 2, 379.06571682433724, 89934
-__main__:INFO [2025-11-14 17:23:17,549] worker, report, 1, 57.65831743640688, 13135
-__main__:INFO [2025-11-14 17:23:21,309] worker, report, 2, 378.13443781756337, 90313
-__main__:INFO [2025-11-14 17:23:27,564] worker, report, 1, 48.927647390324175, 13184
-__main__:INFO [2025-11-14 17:23:31,316] worker, report, 2, 379.73920850989515, 90693
-__main__:INFO [2025-11-14 17:23:37,618] worker, report, 1, 54.70113616792902, 13239
-__main__:INFO [2025-11-14 17:23:41,338] worker, report, 2, 380.14960153904906, 91074
-__main__:INFO [2025-11-14 17:23:47,687] worker, report, 1, 60.585662527173, 13300
-__main__:INFO [2025-11-14 17:23:51,355] worker, report, 2, 379.3562535917903, 91454
-__main__:INFO [2025-11-14 17:23:57,756] worker, report, 1, 58.59394572638005, 13359
-__main__:INFO [2025-11-14 17:24:01,359] worker, report, 2, 379.8603838043993, 91834
-__main__:INFO [2025-11-14 17:24:07,909] worker, report, 1, 64.02236508448257, 13424
-__main__:INFO [2025-11-14 17:24:11,363] worker, report, 2, 375.83617275365697, 92210
-__main__:INFO [2025-11-14 17:24:18,072] worker, report, 1, 61.00217048846007, 13486
-__main__:INFO [2025-11-14 17:24:21,387] worker, report, 2, 377.10544197429004, 92588
-__main__:INFO [2025-11-14 17:24:28,087] worker, report, 1, 51.92240675793678, 13538
-__main__:INFO [2025-11-14 17:24:31,411] worker, report, 2, 380.0875569338771, 92969
-__main__:INFO [2025-11-14 17:24:38,148] worker, report, 1, 57.6499537948915, 13596
-__main__:INFO [2025-11-14 17:24:41,423] worker, report, 2, 380.55218043399617, 93350
-__main__:INFO [2025-11-14 17:24:48,213] worker, report, 1, 56.634007984016144, 13653
-__main__:INFO [2025-11-14 17:24:51,440] worker, report, 2, 380.3211568972799, 93731
-__main__:INFO [2025-11-14 17:24:58,217] worker, report, 1, 61.97114133042179, 13715
-__main__:INFO [2025-11-14 17:25:01,447] worker, report, 2, 377.76292006147435, 94109
-__main__:INFO [2025-11-14 17:25:08,229] worker, report, 1, 58.9327493147742, 13774
-__main__:INFO [2025-11-14 17:25:11,474] worker, report, 2, 379.9795109740695, 94490
-__main__:INFO [2025-11-14 17:25:18,244] worker, report, 1, 57.9129091085905, 13832
-__main__:INFO [2025-11-14 17:25:21,493] worker, report, 2, 379.2446670115437, 94870
-__main__:INFO [2025-11-14 17:25:28,311] worker, report, 1, 55.62790493666373, 13888
-__main__:INFO [2025-11-14 17:25:31,507] worker, report, 2, 379.4715377809209, 95250
-__main__:INFO [2025-11-14 17:25:38,372] worker, report, 1, 60.62588273642017, 13949
-__main__:INFO [2025-11-14 17:25:41,516] worker, report, 2, 378.68022168226804, 95629
-__main__:INFO [2025-11-14 17:25:48,482] worker, report, 1, 52.42396438385129, 14002
-__main__:INFO [2025-11-14 17:25:51,537] worker, report, 2, 380.21536633376155, 96010
-__main__:INFO [2025-11-14 17:25:58,496] worker, report, 1, 56.91985657096732, 14059
-__main__:INFO [2025-11-14 17:26:01,549] worker, report, 2, 376.5234459959473, 96387
-__main__:INFO [2025-11-14 17:26:08,558] worker, report, 1, 49.691904090818745, 14109
-__main__:INFO [2025-11-14 17:26:11,570] worker, report, 2, 382.19029641772084, 96770
-__main__:INFO [2025-11-14 17:26:18,578] worker, report, 1, 62.87569982342818, 14172
-__main__:INFO [2025-11-14 17:26:21,595] worker, report, 2, 375.09039570288354, 97146
-__main__:INFO [2025-11-14 17:26:28,734] worker, report, 1, 59.079954852325606, 14232
-__main__:INFO [2025-11-14 17:26:31,601] worker, report, 2, 377.76409918580356, 97524
-__main__:INFO [2025-11-14 17:26:38,753] worker, report, 1, 49.90378334161592, 14282
-__main__:INFO [2025-11-14 17:26:41,607] worker, report, 2, 378.7690615365345, 97903
-__main__:INFO [2025-11-14 17:26:48,863] worker, report, 1, 52.42468021145131, 14335
-__main__:INFO [2025-11-14 17:26:51,623] worker, report, 2, 378.4059349156287, 98282
-__main__:INFO [2025-11-14 17:26:58,877] worker, report, 1, 61.91361801594079, 14397
-__main__:INFO [2025-11-14 17:27:01,637] worker, report, 2, 380.44445891915746, 98663
-__main__:INFO [2025-11-14 17:27:08,931] worker, report, 1, 61.66769052162155, 14459
-__main__:INFO [2025-11-14 17:27:11,663] worker, report, 2, 377.032559986034, 99041
-__main__:INFO [2025-11-14 17:27:19,058] worker, report, 1, 57.26981364458729, 14517
-__main__:INFO [2025-11-14 17:27:21,685] worker, report, 2, 377.169298518692, 99419
-__main__:INFO [2025-11-14 17:27:29,122] worker, report, 1, 57.63081304651574, 14575
-__main__:INFO [2025-11-14 17:27:31,703] worker, report, 2, 378.3000963336113, 99798
-__main__:INFO [2025-11-14 17:27:37,260] worker, report, 2, 363.5051817705231, 100000
-__main__:INFO [2025-11-14 17:27:39,131] worker, report, 1, 91.91718629472514, 14667
-__main__:INFO [2025-11-14 17:27:49,135] worker, report, 1, 394.8637094039669, 15062
-__main__:INFO [2025-11-14 17:27:59,154] worker, report, 1, 393.2663778971242, 15456
-__main__:INFO [2025-11-14 17:28:09,166] worker, report, 1, 391.52319590274055, 15848
-__main__:INFO [2025-11-14 17:28:19,169] worker, report, 1, 393.85245219275225, 16242
-__main__:INFO [2025-11-14 17:28:29,185] worker, report, 1, 395.3732741473922, 16638
-__main__:INFO [2025-11-14 17:28:39,200] worker, report, 1, 392.4174977919453, 17031
-__main__:INFO [2025-11-14 17:28:49,228] worker, report, 1, 393.90514702700597, 17426
-__main__:INFO [2025-11-14 17:28:59,242] worker, report, 1, 394.44388759496115, 17821
-__main__:INFO [2025-11-14 17:29:09,263] worker, report, 1, 395.1766054848876, 18217
-__main__:INFO [2025-11-14 17:29:19,291] worker, report, 1, 393.8810138709588, 18612
-__main__:INFO [2025-11-14 17:29:29,298] worker, report, 1, 394.7528597034704, 19007
-__main__:INFO [2025-11-14 17:29:39,304] worker, report, 1, 391.73394096431133, 19399
-__main__:INFO [2025-11-14 17:29:49,332] worker, report, 1, 395.9074162618563, 19796
-__main__:INFO [2025-11-14 17:29:59,338] worker, report, 1, 392.7826834928242, 20189
-__main__:INFO [2025-11-14 17:30:09,352] worker, report, 1, 393.4343360852412, 20583
-__main__:INFO [2025-11-14 17:30:19,368] worker, report, 1, 394.350102849977, 20978
-__main__:INFO [2025-11-14 17:30:29,377] worker, report, 1, 393.6520083149838, 21372
-__main__:INFO [2025-11-14 17:30:39,394] worker, report, 1, 392.34069278122666, 21765
-__main__:INFO [2025-11-14 17:30:49,407] worker, report, 1, 393.50506767415806, 22159
-__main__:INFO [2025-11-14 17:30:59,424] worker, report, 1, 394.32159789790364, 22554
-__main__:INFO [2025-11-14 17:31:09,434] worker, report, 1, 393.59481627995166, 22948
-__main__:INFO [2025-11-14 17:31:19,443] worker, report, 1, 394.641207381223, 23343
-__main__:INFO [2025-11-14 17:31:29,455] worker, report, 1, 393.5182705973668, 23737
-__main__:INFO [2025-11-14 17:31:39,459] worker, report, 1, 392.8425091078127, 24130
-__main__:INFO [2025-11-14 17:31:49,472] worker, report, 1, 393.5047209805183, 24524
-__main__:INFO [2025-11-14 17:31:59,482] worker, report, 1, 394.59155114211114, 24919
-__main__:INFO [2025-11-14 17:32:09,490] worker, report, 1, 387.6937773906904, 25307
-__main__:INFO [2025-11-14 17:32:19,495] worker, report, 1, 394.81841928224674, 25702
-__main__:INFO [2025-11-14 17:32:29,520] worker, report, 1, 394.0082495941483, 26097
-__main__:INFO [2025-11-14 17:32:39,529] worker, report, 1, 396.6597617090462, 26494
-__main__:INFO [2025-11-14 17:32:49,548] worker, report, 1, 393.23288580935736, 26888
-__main__:INFO [2025-11-14 17:32:59,564] worker, report, 1, 395.3864977678959, 27284
-__main__:INFO [2025-11-14 17:33:09,570] worker, report, 1, 392.7667355684516, 27677
-__main__:INFO [2025-11-14 17:33:19,597] worker, report, 1, 394.92721100364446, 28073
-__main__:INFO [2025-11-14 17:33:29,614] worker, report, 1, 393.34143997952646, 28467
-__main__:INFO [2025-11-14 17:33:39,637] worker, report, 1, 395.06773033909695, 28863
-__main__:INFO [2025-11-14 17:33:49,656] worker, report, 1, 394.25405470673047, 29258
-__main__:INFO [2025-11-14 17:33:59,674] worker, report, 1, 395.31179828169985, 29654
-__main__:INFO [2025-11-14 17:34:09,688] worker, report, 1, 395.4421219530057, 30050
-__main__:INFO [2025-11-14 17:34:19,711] worker, report, 1, 392.0783834480637, 30443
-__main__:INFO [2025-11-14 17:34:29,724] worker, report, 1, 392.51223081363514, 30836
-__main__:INFO [2025-11-14 17:34:39,740] worker, report, 1, 395.3390850709417, 31232
-__main__:INFO [2025-11-14 17:34:49,757] worker, report, 1, 394.35788446993854, 31627
-__main__:INFO [2025-11-14 17:34:59,759] worker, report, 1, 394.9216616576912, 32022
-__main__:INFO [2025-11-14 17:35:09,772] worker, report, 1, 395.4656885836995, 32418
-__main__:INFO [2025-11-14 17:35:19,779] worker, report, 1, 393.7420209770567, 32812
-__main__:INFO [2025-11-14 17:35:29,795] worker, report, 1, 393.35612063840506, 33206
-__main__:INFO [2025-11-14 17:35:39,816] worker, report, 1, 393.17194278864434, 33600
-__main__:INFO [2025-11-14 17:35:49,820] worker, report, 1, 395.8437974288167, 33996
-__main__:INFO [2025-11-14 17:35:59,823] worker, report, 1, 395.8877832923993, 34392
-__main__:INFO [2025-11-14 17:36:09,839] worker, report, 1, 393.3591074627237, 34786
-__main__:INFO [2025-11-14 17:36:19,847] worker, report, 1, 395.6931289172787, 35182
-__main__:INFO [2025-11-14 17:36:29,865] worker, report, 1, 395.27588896264234, 35578
-__main__:INFO [2025-11-14 17:36:39,872] worker, report, 1, 394.72850030647896, 35973
-__main__:INFO [2025-11-14 17:36:49,874] worker, report, 1, 394.90763559567466, 36368
-__main__:INFO [2025-11-14 17:36:59,884] worker, report, 1, 393.6212163082925, 36762
-__main__:INFO [2025-11-14 17:37:09,911] worker, report, 1, 393.93343256468665, 37157
-__main__:INFO [2025-11-14 17:37:19,929] worker, report, 1, 392.30883261713404, 37550
-__main__:INFO [2025-11-14 17:37:29,949] worker, report, 1, 393.21951489842394, 37944
-__main__:INFO [2025-11-14 17:37:39,961] worker, report, 1, 394.5178746533131, 38339
-__main__:INFO [2025-11-14 17:37:49,979] worker, report, 1, 393.28020124605047, 38733
-__main__:INFO [2025-11-14 17:37:59,987] worker, report, 1, 391.67514983565013, 39125
-__main__:INFO [2025-11-14 17:38:09,992] worker, report, 1, 394.81613293827337, 39520
-__main__:INFO [2025-11-14 17:38:19,998] worker, report, 1, 395.758467072484, 39916
-__main__:INFO [2025-11-14 17:38:30,001] worker, report, 1, 392.89999293507157, 40309
-__main__:INFO [2025-11-14 17:38:40,004] worker, report, 1, 390.8772003920182, 40700
-__main__:INFO [2025-11-14 17:38:50,012] worker, report, 1, 394.6954929481433, 41095
-__main__:INFO [2025-11-14 17:39:00,036] worker, report, 1, 395.03903406511154, 41491
-__main__:INFO [2025-11-14 17:39:10,042] worker, report, 1, 391.7713245018374, 41883
-__main__:INFO [2025-11-14 17:39:20,048] worker, report, 1, 392.7544292233853, 42276
-__main__:INFO [2025-11-14 17:39:30,072] worker, report, 1, 392.0771151222069, 42669
-__main__:INFO [2025-11-14 17:39:40,088] worker, report, 1, 394.3419179309469, 43064
-__main__:INFO [2025-11-14 17:39:50,106] worker, report, 1, 392.3149483961931, 43457
-__main__:INFO [2025-11-14 17:40:00,111] worker, report, 1, 394.7933744393422, 43852
-__main__:INFO [2025-11-14 17:40:10,122] worker, report, 1, 394.56083125097865, 44247
-__main__:INFO [2025-11-14 17:40:20,128] worker, report, 1, 393.7771292860002, 44641
-__main__:INFO [2025-11-14 17:40:30,152] worker, report, 1, 392.0522165631567, 45034
-__main__:INFO [2025-11-14 17:40:40,165] worker, report, 1, 395.48854232995365, 45430
-__main__:INFO [2025-11-14 17:40:50,186] worker, report, 1, 395.18133482496876, 45826
-__main__:INFO [2025-11-14 17:41:00,203] worker, report, 1, 394.2966160439101, 46221
-__main__:INFO [2025-11-14 17:41:10,226] worker, report, 1, 396.10200720641035, 46618
-__main__:INFO [2025-11-14 17:41:20,251] worker, report, 1, 396.02065167250447, 47015
-__main__:INFO [2025-11-14 17:41:30,262] worker, report, 1, 393.5600778891622, 47409
-__main__:INFO [2025-11-14 17:41:40,271] worker, report, 1, 396.6641838906819, 47806
-__main__:INFO [2025-11-14 17:41:50,284] worker, report, 1, 396.45622134309656, 48203
-__main__:INFO [2025-11-14 17:42:00,308] worker, report, 1, 396.0760971738031, 48600
-__main__:INFO [2025-11-14 17:42:10,319] worker, report, 1, 395.5367444268888, 48996
-__main__:INFO [2025-11-14 17:42:20,324] worker, report, 1, 392.81063292032127, 49389
-__main__:INFO [2025-11-14 17:42:30,327] worker, report, 1, 393.9011561949503, 49783
-__main__:INFO [2025-11-14 17:42:40,347] worker, report, 1, 387.1937924509973, 50171
-__main__:INFO [2025-11-14 17:42:50,367] worker, report, 1, 394.2500204888638, 50566
-__main__:INFO [2025-11-14 17:43:00,370] worker, report, 1, 393.8444455365, 50960
-__main__:INFO [2025-11-14 17:43:10,384] worker, report, 1, 396.4774137177474, 51357
-__main__:INFO [2025-11-14 17:43:20,408] worker, report, 1, 397.03860954703794, 51755
-__main__:INFO [2025-11-14 17:43:30,427] worker, report, 1, 395.23543411688945, 52151
-__main__:INFO [2025-11-14 17:43:40,453] worker, report, 1, 394.9656116348352, 52547
-__main__:INFO [2025-11-14 17:43:50,467] worker, report, 1, 396.47110768753686, 52944
-__main__:INFO [2025-11-14 17:44:00,488] worker, report, 1, 397.14502596570077, 53342
-__main__:INFO [2025-11-14 17:44:10,511] worker, report, 1, 396.09890724581066, 53739
-__main__:INFO [2025-11-14 17:44:20,537] worker, report, 1, 392.99239518200216, 54133
-__main__:INFO [2025-11-14 17:44:30,544] worker, report, 1, 395.7105691709274, 54529
-__main__:INFO [2025-11-14 17:44:40,568] worker, report, 1, 396.0561534686099, 54926
-__main__:INFO [2025-11-14 17:44:50,580] worker, report, 1, 392.52798982394313, 55319
-__main__:INFO [2025-11-14 17:45:00,593] worker, report, 1, 396.4992031625095, 55716
-__main__:INFO [2025-11-14 17:45:10,614] worker, report, 1, 395.13842702614664, 56112
-__main__:INFO [2025-11-14 17:45:20,635] worker, report, 1, 393.1684349766918, 56506
-__main__:INFO [2025-11-14 17:45:30,659] worker, report, 1, 394.06401078675697, 56901
-__main__:INFO [2025-11-14 17:45:40,682] worker, report, 1, 393.1028457449415, 57295
-__main__:INFO [2025-11-14 17:45:50,700] worker, report, 1, 391.29960208828976, 57687
-__main__:INFO [2025-11-14 17:46:00,722] worker, report, 1, 394.13506122326146, 58082
-__main__:INFO [2025-11-14 17:46:10,724] worker, report, 1, 390.9200135336841, 58473
-__main__:INFO [2025-11-14 17:46:20,747] worker, report, 1, 394.07612101717325, 58868
-__main__:INFO [2025-11-14 17:46:30,765] worker, report, 1, 395.28812769114614, 59264
-__main__:INFO [2025-11-14 17:46:40,778] worker, report, 1, 392.5111746500053, 59657
-__main__:INFO [2025-11-14 17:46:50,788] worker, report, 1, 392.60069768041734, 60050
-__main__:INFO [2025-11-14 17:47:00,812] worker, report, 1, 395.0666402931231, 60446
-__main__:INFO [2025-11-14 17:47:10,816] worker, report, 1, 395.8188368270262, 60842
-__main__:INFO [2025-11-14 17:47:20,829] worker, report, 1, 394.5122755759849, 61237
-__main__:INFO [2025-11-14 17:47:30,853] worker, report, 1, 396.03320703265, 61634
-__main__:INFO [2025-11-14 17:47:40,864] worker, report, 1, 396.5558027095104, 62031
-__main__:INFO [2025-11-14 17:47:50,877] worker, report, 1, 395.4961702497296, 62427
-__main__:INFO [2025-11-14 17:48:00,896] worker, report, 1, 394.2676778385713, 62822
-__main__:INFO [2025-11-14 17:48:10,912] worker, report, 1, 396.3671814932462, 63219
-__main__:INFO [2025-11-14 17:48:20,918] worker, report, 1, 394.73391742593327, 63614
-__main__:INFO [2025-11-14 17:48:30,947] worker, report, 1, 393.88277435821004, 64009
-__main__:INFO [2025-11-14 17:48:40,966] worker, report, 1, 395.22338673858115, 64405
-__main__:INFO [2025-11-14 17:48:50,972] worker, report, 1, 394.7882943554725, 64800
-__main__:INFO [2025-11-14 17:49:00,990] worker, report, 1, 393.2832430748014, 65194
-__main__:INFO [2025-11-14 17:49:10,997] worker, report, 1, 394.7314533705252, 65589
-__main__:INFO [2025-11-14 17:49:21,008] worker, report, 1, 395.5432344303219, 65985
-__main__:INFO [2025-11-14 17:49:31,017] worker, report, 1, 394.6742714743291, 66380
-__main__:INFO [2025-11-14 17:49:41,034] worker, report, 1, 395.31301199330824, 66776
-__main__:INFO [2025-11-14 17:49:51,042] worker, report, 1, 395.6835232935922, 67172
-__main__:INFO [2025-11-14 17:50:01,044] worker, report, 1, 393.90125947375043, 67566
-__main__:INFO [2025-11-14 17:50:11,065] worker, report, 1, 395.2003379468629, 67962
-__main__:INFO [2025-11-14 17:50:21,072] worker, report, 1, 394.72045954393644, 68357
-__main__:INFO [2025-11-14 17:50:31,083] worker, report, 1, 395.536782104088, 68753
-__main__:INFO [2025-11-14 17:50:41,095] worker, report, 1, 395.52529089108805, 69149
-__main__:INFO [2025-11-14 17:50:51,111] worker, report, 1, 392.38111370617787, 69542
-__main__:INFO [2025-11-14 17:51:01,129] worker, report, 1, 389.3241251266724, 69932
-__main__:INFO [2025-11-14 17:51:11,143] worker, report, 1, 394.4297545936393, 70327
-__main__:INFO [2025-11-14 17:51:21,153] worker, report, 1, 394.60219944002813, 70722
-__main__:INFO [2025-11-14 17:51:31,178] worker, report, 1, 392.0426682918282, 71115
-__main__:INFO [2025-11-14 17:51:41,180] worker, report, 1, 394.9209838653422, 71510
-__main__:INFO [2025-11-14 17:51:51,204] worker, report, 1, 395.0384139558973, 71906
-__main__:INFO [2025-11-14 17:52:01,220] worker, report, 1, 396.3670210971806, 72303
-__main__:INFO [2025-11-14 17:52:11,223] worker, report, 1, 395.87609240195627, 72699
-__main__:INFO [2025-11-14 17:52:21,228] worker, report, 1, 395.80530130918953, 73095
-__main__:INFO [2025-11-14 17:52:31,232] worker, report, 1, 396.85230292204346, 73492
-__main__:INFO [2025-11-14 17:52:41,256] worker, report, 1, 396.0166017261461, 73889
-__main__:INFO [2025-11-14 17:52:51,260] worker, report, 1, 396.8715228667859, 74286
-__main__:INFO [2025-11-14 17:53:01,279] worker, report, 1, 396.2265639907452, 74683
-__main__:INFO [2025-11-14 17:53:11,302] worker, report, 1, 388.11247682328155, 75072
-__main__:INFO [2025-11-14 17:53:21,316] worker, report, 1, 393.4504006975539, 75466
-__main__:INFO [2025-11-14 17:53:31,341] worker, report, 1, 393.03310929973424, 75860
-__main__:INFO [2025-11-14 17:53:41,345] worker, report, 1, 390.8402274479908, 76251
-__main__:INFO [2025-11-14 17:53:51,368] worker, report, 1, 393.0751407999962, 76645
-__main__:INFO [2025-11-14 17:54:01,381] worker, report, 1, 392.51984844531574, 77038
-__main__:INFO [2025-11-14 17:54:11,392] worker, report, 1, 391.5499275896799, 77430
-__main__:INFO [2025-11-14 17:54:21,402] worker, report, 1, 394.615997030287, 77825
-__main__:INFO [2025-11-14 17:54:31,423] worker, report, 1, 395.14902149047447, 78221
-__main__:INFO [2025-11-14 17:54:41,435] worker, report, 1, 394.5309335217016, 78616
-__main__:INFO [2025-11-14 17:54:51,452] worker, report, 1, 394.335685605783, 79011
-__main__:INFO [2025-11-14 17:55:01,457] worker, report, 1, 393.819986420163, 79405
-__main__:INFO [2025-11-14 17:55:11,468] worker, report, 1, 395.5484435421542, 79801
-__main__:INFO [2025-11-14 17:55:21,494] worker, report, 1, 394.97363266536087, 80197
-__main__:INFO [2025-11-14 17:55:31,516] worker, report, 1, 394.1322014616731, 80592
-__main__:INFO [2025-11-14 17:55:41,532] worker, report, 1, 393.3672348506894, 80986
-__main__:INFO [2025-11-14 17:55:51,541] worker, report, 1, 388.6393069672033, 81375
-__main__:INFO [2025-11-14 17:56:01,561] worker, report, 1, 394.2447855106202, 81770
-__main__:INFO [2025-11-14 17:56:11,580] worker, report, 1, 394.2462302756723, 82165
-__main__:INFO [2025-11-14 17:56:21,588] worker, report, 1, 392.6788486827287, 82558
-__main__:INFO [2025-11-14 17:56:31,601] worker, report, 1, 394.4779893912034, 82953
-__main__:INFO [2025-11-14 17:56:41,608] worker, report, 1, 393.7313921438502, 83347
-__main__:INFO [2025-11-14 17:56:51,618] worker, report, 1, 393.6123940298411, 83741
-__main__:INFO [2025-11-14 17:57:01,628] worker, report, 1, 394.587566401695, 84136
-__main__:INFO [2025-11-14 17:57:11,643] worker, report, 1, 393.4323784466519, 84530
-__main__:INFO [2025-11-14 17:57:21,651] worker, report, 1, 394.69025553581196, 84925
-__main__:INFO [2025-11-14 17:57:31,659] worker, report, 1, 393.6568094517133, 85319
-__main__:INFO [2025-11-14 17:57:41,668] worker, report, 1, 393.65621868052364, 85713
-__main__:INFO [2025-11-14 17:57:51,694] worker, report, 1, 389.99593089585807, 86104
-__main__:INFO [2025-11-14 17:58:01,706] worker, report, 1, 392.52970039763255, 86497
-__main__:INFO [2025-11-14 17:58:11,722] worker, report, 1, 394.36215557403597, 86892
-__main__:INFO [2025-11-14 17:58:21,734] worker, report, 1, 391.5398852966693, 87284
-__main__:INFO [2025-11-14 17:58:31,747] worker, report, 1, 393.48838022195326, 87678
-__main__:INFO [2025-11-14 17:58:41,771] worker, report, 1, 396.04926737463757, 88075
-__main__:INFO [2025-11-14 17:58:51,773] worker, report, 1, 393.902911941918, 88469
-__main__:INFO [2025-11-14 17:59:01,797] worker, report, 1, 394.07038449945657, 88864
-__main__:INFO [2025-11-14 17:59:11,800] worker, report, 1, 395.8637983685909, 89260
-__main__:INFO [2025-11-14 17:59:21,803] worker, report, 1, 391.9014430899212, 89652
-__main__:INFO [2025-11-14 17:59:31,820] worker, report, 1, 391.30693127368784, 90044
-__main__:INFO [2025-11-14 17:59:41,829] worker, report, 1, 394.68129489953634, 90439
-__main__:INFO [2025-11-14 17:59:51,850] worker, report, 1, 396.13749531871093, 90836
-__main__:INFO [2025-11-14 18:00:01,862] worker, report, 1, 395.53140375652157, 91232
-__main__:INFO [2025-11-14 18:00:11,880] worker, report, 1, 394.3102608866517, 91627
-__main__:INFO [2025-11-14 18:00:21,900] worker, report, 1, 396.19603727035246, 92024
-__main__:INFO [2025-11-14 18:00:31,927] worker, report, 1, 392.93156404619447, 92418
-__main__:INFO [2025-11-14 18:00:41,933] worker, report, 1, 394.7708443225212, 92813
-__main__:INFO [2025-11-14 18:00:51,960] worker, report, 1, 389.95991264658306, 93204
-__main__:INFO [2025-11-14 18:01:01,963] worker, report, 1, 393.8691142150419, 93598
-__main__:INFO [2025-11-14 18:01:11,966] worker, report, 1, 393.87323534956016, 93992
-__main__:INFO [2025-11-14 18:01:21,984] worker, report, 1, 392.2868080553662, 94385
-__main__:INFO [2025-11-14 18:01:32,002] worker, report, 1, 391.2987080768384, 94777
-__main__:INFO [2025-11-14 18:01:42,007] worker, report, 1, 392.7968542727736, 95170
-__main__:INFO [2025-11-14 18:01:52,019] worker, report, 1, 391.5305521138714, 95562
-__main__:INFO [2025-11-14 18:02:02,028] worker, report, 1, 395.6826749292232, 95958
-__main__:INFO [2025-11-14 18:02:12,055] worker, report, 1, 393.9037328567481, 96353
-__main__:INFO [2025-11-14 18:02:22,057] worker, report, 1, 392.91699129438734, 96746
-__main__:INFO [2025-11-14 18:02:32,070] worker, report, 1, 395.48498273475235, 97142
-__main__:INFO [2025-11-14 18:02:42,077] worker, report, 1, 394.74879646000113, 97537
-__main__:INFO [2025-11-14 18:02:52,096] worker, report, 1, 396.23919841370935, 97934
-__main__:INFO [2025-11-14 18:03:02,124] worker, report, 1, 393.88179110541137, 98329
-__main__:INFO [2025-11-14 18:03:12,132] worker, report, 1, 392.69890584675966, 98722
-__main__:INFO [2025-11-14 18:03:22,148] worker, report, 1, 395.3901120643561, 99118
-__main__:INFO [2025-11-14 18:03:32,155] worker, report, 1, 395.7008024394854, 99514
-__main__:INFO [2025-11-14 18:03:42,178] worker, report, 1, 394.1148187545311, 99909
-__main__:INFO [2025-11-14 18:03:44,715] worker, report, 1, 358.6924885038093, 100000
+__main__:INFO [2025-11-20 22:19:26,152] worker, rpc, start, server @ 6889
+__main__:INFO [2025-11-20 22:19:26,153] None, execute, 1, 0, low, docker run --name job_1 --gpus "device=0" --ipc host --network host --cap-add sys_nice -u root --cpuset-cpus 0-9,20-29 -v /home/zhaolei/TGS-GPU-kernel:/cluster -v /home/zhaolei/TGS-GPU-kernel/hijack/low-priority-lib/libcontroller.so:/libcontroller.so:ro -v /home/zhaolei/TGS-GPU-kernel/hijack/low-priority-lib/libcuda.so:/libcuda.so:ro -v /home/zhaolei/TGS-GPU-kernel/hijack/low-priority-lib/libcuda.so.1:/libcuda.so.1:ro -v /home/zhaolei/TGS-GPU-kernel/hijack/low-priority-lib/libnvidia-ml.so:/libnvidia-ml.so:ro -v /home/zhaolei/TGS-GPU-kernel/hijack/low-priority-lib/libnvidia-ml.so.1:/libnvidia-ml.so.1:ro -v /home/zhaolei/TGS-GPU-kernel/hijack/low-priority-lib/ld.so.preload:/etc/ld.so.preload:ro -v /home/zhaolei/TGS-GPU-kernel/gsharing:/etc/gsharing -e TGS_WORKER_IP=10.16.52.172 -e TGS_WORKER_PORT=6889 -e TGS_TRAINER_PORT=37561 -e TGS_JOB_ID=1 -e CUDA_MPS_PIPE_DIRECTORY=/tmp/nvidia-mps -e GPU_CONFIG_FILE=/gpu_config.json -e GPU_STATUS_FILE=/gpu_status.json bingyangwu2000/tf_torch bash -c python /cluster/workloads/pytorch_imagenet_torchvision.py --iterations 100000 --batch-size 4 --model resnet50 --train-dir /cluster/datasets/tiny-imagenet-200/train --scheduler_ip 10.16.52.172 --trainer_port 37561 --job_id 1
+__main__:INFO [2025-11-20 22:20:14,583] worker, report, 1, 57.194468147297364, 277
+__main__:INFO [2025-11-20 22:20:24,590] worker, report, 1, 275.80037813474144, 553
+__main__:INFO [2025-11-20 22:21:34,657] worker, report, 1, 39.962041126395995, 833
+__main__:INFO [2025-11-20 22:21:44,664] worker, report, 1, 279.78368698593187, 1113
+__main__:INFO [2025-11-20 22:22:24,733] worker, report, 1, 71.3785771457028, 1399
+__main__:INFO [2025-11-20 22:23:34,784] worker, report, 1, 39.97078728143126, 1679
+__main__:INFO [2025-11-20 22:23:44,816] worker, report, 1, 277.09958411648705, 1957
+__main__:INFO [2025-11-20 22:24:24,857] worker, report, 1, 80.16722435687443, 2278
+__main__:INFO [2025-11-20 22:25:04,884] worker, report, 1, 69.95311612969584, 2558
+__main__:INFO [2025-11-20 22:25:44,943] worker, report, 1, 69.89709090932898, 2838
+__main__:INFO [2025-11-20 22:26:24,985] worker, report, 1, 69.42708573889668, 3116
+__main__:INFO [2025-11-20 22:27:35,028] worker, report, 1, 40.975067003725314, 3403
+__main__:INFO [2025-11-20 22:27:45,039] worker, report, 1, 286.6878377544821, 3690
+__main__:INFO [2025-11-20 22:27:55,050] worker, report, 1, 288.6813241484309, 3979
+__main__:INFO [2025-11-20 22:28:35,094] worker, report, 1, 81.40909491384417, 4305
+__main__:INFO [2025-11-20 22:29:15,124] worker, report, 1, 81.43933316219284, 4631
+__main__:INFO [2025-11-20 22:29:55,154] worker, report, 1, 81.44008403413048, 4957
+__main__:INFO [2025-11-20 22:30:05,174] worker, report, 1, 326.32519999572685, 5284
+__main__:INFO [2025-11-20 22:31:15,240] worker, report, 1, 46.670532916262935, 5611
+__main__:INFO [2025-11-20 22:31:25,270] worker, report, 1, 326.03206432547717, 5938
+__main__:INFO [2025-11-20 22:32:05,316] worker, report, 1, 81.65536432058083, 6265
+__main__:INFO [2025-11-20 22:32:45,359] worker, report, 1, 81.66192190994447, 6592
+__main__:INFO [2025-11-20 22:33:25,391] worker, report, 1, 81.184770422858, 6917
+__main__:INFO [2025-11-20 22:34:05,429] worker, report, 1, 81.67308361003715, 7244
+__main__:INFO [2025-11-20 22:34:15,458] worker, report, 1, 326.0412795750183, 7571
+__main__:INFO [2025-11-20 22:34:26,154] None, execute, 2, 0, high, docker run --name job_2 --gpus "device=0" --ipc host --network host --cap-add sys_nice -u root --cpuset-cpus 0-9,20-29 -v /home/zhaolei/TGS-GPU-kernel:/cluster -v /home/zhaolei/TGS-GPU-kernel/hijack/high-priority-lib/libcontroller.so:/libcontroller.so:ro -v /home/zhaolei/TGS-GPU-kernel/hijack/high-priority-lib/libcuda.so:/libcuda.so:ro -v /home/zhaolei/TGS-GPU-kernel/hijack/high-priority-lib/libcuda.so.1:/libcuda.so.1:ro -v /home/zhaolei/TGS-GPU-kernel/hijack/high-priority-lib/libnvidia-ml.so:/libnvidia-ml.so:ro -v /home/zhaolei/TGS-GPU-kernel/hijack/high-priority-lib/libnvidia-ml.so.1:/libnvidia-ml.so.1:ro -v /home/zhaolei/TGS-GPU-kernel/hijack/high-priority-lib/ld.so.preload:/etc/ld.so.preload:ro -v /home/zhaolei/TGS-GPU-kernel/gsharing:/etc/gsharing -e TGS_WORKER_IP=10.16.52.172 -e TGS_WORKER_PORT=6889 -e TGS_TRAINER_PORT=41843 -e TGS_JOB_ID=2 -e CUDA_MPS_PIPE_DIRECTORY=/tmp/nvidia-mps -e GPU_CONFIG_FILE=/gpu_config.json -e GPU_STATUS_FILE=/gpu_status.json bingyangwu2000/tf_torch bash -c nice -n -20 python /cluster/workloads/pytorch_resnet_inference.py --iterations 100000 --batch-size 4 --model resnet50 --train-dir /cluster/datasets/tiny-imagenet-200/train --scheduler_ip 10.16.52.172 --trainer_port 41843 --job_id 2
+__main__:INFO [2025-11-20 22:35:19,974] worker, report, 1, 0.15500144408081284, 7572
+__main__:INFO [2025-11-20 22:35:50,898] worker, report, 1, 0.32337525887034846, 7573
+__main__:INFO [2025-11-20 22:36:12,450] worker, report, 2, 147.79269394246222, 1571
+__main__:INFO [2025-11-20 22:36:35,043] worker, report, 1, 0.4530509802520329, 7575
+__main__:INFO [2025-11-20 22:37:22,468] worker, report, 2, 224.23028321281302, 3141
+__main__:INFO [2025-11-20 22:38:32,481] worker, report, 2, 202.81820690490864, 4561
+__main__:INFO [2025-11-20 22:38:37,595] worker, report, 1, 21.133792521168786, 7834
+__main__:INFO [2025-11-20 22:39:12,494] worker, report, 2, 353.38636890385595, 5975
+__main__:INFO [2025-11-20 22:39:17,641] worker, report, 1, 64.6765845213364, 8093
+__main__:INFO [2025-11-20 22:39:22,499] worker, report, 2, 1253.3430436416993, 7229
+__main__:INFO [2025-11-20 22:39:27,684] worker, report, 1, 253.9143014276828, 8348
+__main__:INFO [2025-11-20 22:40:02,513] worker, report, 2, 361.6254297586558, 8676
+__main__:INFO [2025-11-20 22:40:38,741] worker, report, 1, 40.10839476987585, 8633
+__main__:INFO [2025-11-20 22:40:48,745] worker, report, 1, 299.88233653039265, 8933
+__main__:INFO [2025-11-20 22:40:58,755] worker, report, 1, 325.6612871172618, 9259
+__main__:INFO [2025-11-20 22:41:12,532] worker, report, 2, 190.37693450389855, 10009
+__main__:INFO [2025-11-20 22:41:38,805] worker, report, 1, 81.14847019089596, 9584
+__main__:INFO [2025-11-20 22:41:52,540] worker, report, 2, 339.4284553023287, 11367
+__main__:INFO [2025-11-20 22:42:02,547] worker, report, 2, 1528.0785924034005, 12896
+__main__:INFO [2025-11-20 22:42:18,869] worker, report, 1, 75.13103860531197, 9885
+__main__:INFO [2025-11-20 22:42:28,896] worker, report, 1, 325.12937686840064, 10211
+__main__:INFO [2025-11-20 22:42:38,899] worker, report, 1, 282.90528688339197, 10494
+__main__:INFO [2025-11-20 22:42:42,558] worker, report, 2, 314.16032398989273, 14153
+__main__:INFO [2025-11-20 22:43:48,989] worker, report, 1, 40.519245503452744, 10778
+__main__:INFO [2025-11-20 22:44:29,026] worker, report, 1, 75.67936743455903, 11081
+__main__:INFO [2025-11-20 22:44:39,037] worker, report, 1, 326.6666746058516, 11408
+__main__:INFO [2025-11-20 22:44:49,063] worker, report, 1, 285.25615022376957, 11694
+__main__:INFO [2025-11-20 22:44:59,070] worker, report, 1, 301.7662596167939, 11996
+__main__:INFO [2025-11-20 22:45:22,589] worker, report, 2, 93.41926449032063, 15648
+__main__:INFO [2025-11-20 22:45:32,596] worker, report, 2, 1411.0433254469458, 17060
+__main__:INFO [2025-11-20 22:45:39,118] worker, report, 1, 64.92351221007469, 12256
+__main__:INFO [2025-11-20 22:46:42,617] worker, report, 2, 201.6545526818133, 18472
+__main__:INFO [2025-11-20 22:46:52,621] worker, report, 2, 1333.4273735558393, 19806
+__main__:INFO [2025-11-20 22:47:19,170] worker, report, 1, 32.58279420672019, 12582
+__main__:INFO [2025-11-20 22:47:29,183] worker, report, 1, 288.6470420481547, 12871
+__main__:INFO [2025-11-20 22:48:32,640] worker, report, 2, 139.97286311784435, 21206
+__main__:INFO [2025-11-20 22:49:09,294] worker, report, 1, 28.268384905171366, 13154
+__main__:INFO [2025-11-20 22:49:12,653] worker, report, 2, 313.904245189069, 22462
+__main__:INFO [2025-11-20 22:49:49,353] worker, report, 1, 70.39663949372526, 13436
+__main__:INFO [2025-11-20 22:49:52,665] worker, report, 2, 313.15416974884823, 23715
+__main__:INFO [2025-11-20 22:51:02,672] worker, report, 2, 191.12270732510927, 25053
+__main__:INFO [2025-11-20 22:51:12,694] worker, report, 2, 1493.687665380366, 26550
+__main__:INFO [2025-11-20 22:51:52,707] worker, report, 2, 353.88931002954774, 27966
+__main__:INFO [2025-11-20 22:51:59,464] worker, report, 1, 20.13672194812855, 13698
+__main__:INFO [2025-11-20 22:52:02,715] worker, report, 2, 1243.9464590533983, 29211
+__main__:INFO [2025-11-20 22:52:39,525] worker, report, 1, 71.64039037557902, 13985
+__main__:INFO [2025-11-20 22:52:49,537] worker, report, 1, 307.6364739761429, 14293
+__main__:INFO [2025-11-20 22:53:12,728] worker, report, 2, 213.1047212901752, 30703
+__main__:INFO [2025-11-20 22:53:22,736] worker, report, 2, 1406.7997788599318, 32111
+__main__:INFO [2025-11-20 22:54:32,760] worker, report, 2, 189.65022736601188, 33439
+__main__:INFO [2025-11-20 22:54:42,763] worker, report, 2, 1504.5140276897635, 34944
+__main__:INFO [2025-11-20 22:54:59,692] worker, report, 1, 23.587164520351397, 14600
+__main__:INFO [2025-11-20 22:55:39,711] worker, report, 1, 81.96164848058034, 14928
+__main__:INFO [2025-11-20 22:55:49,725] worker, report, 1, 283.6024781872009, 15212
+__main__:INFO [2025-11-20 22:55:52,772] worker, report, 2, 176.97687797525182, 36183
+__main__:INFO [2025-11-20 22:55:59,731] worker, report, 1, 270.83639283930376, 15483
+__main__:INFO [2025-11-20 22:56:02,776] worker, report, 2, 1218.52642442597, 37402
+__main__:INFO [2025-11-20 22:56:39,804] worker, report, 1, 71.12012784881124, 15768
+__main__:INFO [2025-11-20 22:56:49,807] worker, report, 1, 308.92348179692294, 16077
+__main__:INFO [2025-11-20 22:57:12,789] worker, report, 2, 212.38880729556686, 38889
+__main__:INFO [2025-11-20 22:57:22,798] worker, report, 2, 1429.8275513893382, 40320
+__main__:INFO [2025-11-20 22:57:29,844] worker, report, 1, 66.18749963749903, 16342
+__main__:INFO [2025-11-20 22:58:09,874] worker, report, 1, 76.94210452903599, 16650
+__main__:INFO [2025-11-20 22:58:32,821] worker, report, 2, 212.78717488339828, 41810
+__main__:INFO [2025-11-20 22:58:42,830] worker, report, 2, 1424.7083105343654, 43236
+__main__:INFO [2025-11-20 22:58:52,835] worker, report, 2, 1299.3838442497663, 44536
+__main__:INFO [2025-11-20 22:59:02,840] worker, report, 2, 1486.2472919231645, 46023
+__main__:INFO [2025-11-20 22:59:12,844] worker, report, 2, 1424.3335933104725, 47448
+__main__:INFO [2025-11-20 22:59:20,753] worker, report, 1, 37.5288233312712, 16916
+__main__:WARNING [2025-11-20 22:59:35,665] Task 2 exited (code=255) with finished_iterations=47448 expected=100000. Last log lines:
+Infer Epoch     #4:  99%|█████████▉| 24725/25000 [05:39<00:02, 125.12it/s]
+Infer Epoch     #4:  99%|█████████▉| 24738/25000 [05:39<00:02, 123.82it/s]
+Infer Epoch     #4:  99%|█████████▉| 24751/25000 [05:39<00:02, 122.75it/s]
+Infer Epoch     #4:  99%|█████████▉| 24764/25000 [05:40<00:01, 121.86it/s]
+Infer Epoch     #4:  99%|█████████▉| 24777/25000 [05:40<00:01, 123.12it/s]
+Infer Epoch     #4:  99%|█████████▉| 24790/25000 [05:40<00:01, 123.09it/s]
+Infer Epoch     #4:  99%|█████████▉| 24803/25000 [05:40<00:01, 122.65it/s]
+Infer Epoch     #4:  99%|█████████▉| 24816/25000 [05:40<00:01, 123.07it/s]
+Infer Epoch     #4:  99%|█████████▉| 24829/25000 [05:40<00:01, 122.96it/s]
+Infer Epoch     #4:  99%|█████████▉| 24842/25000 [05:40<00:01, 123.86it/s]
+Infer Epoch     #4:  99%|█████████▉| 24855/25000 [05:40<00:01, 124.21it/s]
+Infer Epoch     #4:  99%|█████████▉| 24868/25000 [05:40<00:01, 123.54it/s]
+Infer Epoch     #4: 100%|█████████▉| 24881/25000 [05:41<00:00, 122.45it/s]
+Infer Epoch     #4: 100%|█████████▉| 24895/25000 [05:41<00:00, 124.30it/s]
+Infer Epoch     #4: 100%|█████████▉| 24908/25000 [05:41<00:00, 124.12it/s]trainer:INFO [2025-11-20 14:59:12,842] job 2, report, 1425
+
+Infer Epoch     #4: 100%|█████████▉| 24921/25000 [05:41<00:00, 124.08it/s]
+Infer Epoch     #4: 100%|█████████▉| 24934/25000 [05:41<00:00, 123.68it/s]
+Infer Epoch     #4: 100%|█████████▉| 24947/25000 [05:41<00:00, 122.65it/s]
+Infer Epoch     #4: 100%|█████████▉| 24960/25000 [05:41<00:00, 123.48it/s]
+Infer Epoch     #4: 100%|█████████▉| 24973/25000 [05:41<00:00, 123.47it/s]
+Infer Epoch     #4: 100%|█████████▉| 24986/25000 [05:41<00:00, 124.03it/s]
+Infer Epoch     #4: 100%|█████████▉| 24999/25000 [05:41<00:00, 123.96it/s]
+Infer Epoch     #4: 100%|██████████| 25000/25000 [05:42<00:00, 73.08it/s] 
+trainer:INFO [2025-11-20 14:59:13,728] job 2, report, 91
+trainer:INFO [2025-11-20 14:59:33,729] job 2, report, fail, <_InactiveRpcError of RPC that terminated with:
+	status = StatusCode.UNAVAILABLE
+	details = "failed to connect to all addresses"
+	debug_error_string = "{"created":"@1763650773.728426798","description":"Failed to pick subchannel","file":"src/core/ext/filters/client_channel/client_channel.cc","file_line":3186,"referenced_errors":[{"created":"@1763650773.728426137","description":"failed to connect to all addresses","file":"src/core/lib/transport/error_utils.cc","file_line":146,"grpc_status":14}]}"
+>
+� CPU cycles: 4389888562
+通信耗时: 2.000083 秒
+通信耗时 CPU cycles: 4389892072
+通信耗时: 2.000085 秒
+通信耗时 CPU cycles: 4389894552
+通信耗时: 2.000086 秒
+通信耗时 CPU cycles: 4389893172
+通信耗时: 2.000085 秒
+通信耗时 CPU cycles: 4389893648
+通信耗时: 2.000086 秒
+通信耗时 CPU cycles: 4389889350
+通信耗时: 2.000084 秒
+通信耗时 CPU cycles: 4389887502
+通信耗时: 2.000083 秒
+通信耗时 CPU cycles: 4389891342
+通信耗时: 2.000085 秒
+通信耗时 CPU cycles: 4389883406
+通信耗时: 2.000081 秒
+通信耗时 CPU cycles: 4389892868
+通信耗时: 2.000086 秒
+通信耗时 CPU cycles: 4389889778
+通信耗时: 2.000084 秒
+通信耗时 CPU cycles: 4389819852
+通信耗时: 2.000052 秒
+通信耗时 CPU cycles: 4390039716
+通信耗时: 2.000152 秒
+通信耗时 CPU cycles: 4389977604
+通信耗时: 2.000124 秒
+通信耗时 CPU cycles: 4389976260
+通信耗时: 2.000124 秒
+通信耗时 CPU cycles: 4390012582
+通信耗时: 2.000141 秒
+通信耗时 CPU cycles: 4390007098
+通信耗时: 2.000138 秒
+通信耗时 CPU cycles: 4389978080
+通信耗时: 2.000124 秒
+通信耗时 CPU cycles: 4389977706
+通信耗时: 2.000124 秒
+通信耗时 CPU cycles: 4389980326
+通信耗时: 2.000125 秒
+通信耗时 CPU cycles: 4390001454
+通信耗时: 2.000135 秒
+通信耗时 CPU cycles: 4389990968
+通信耗时: 2.000130 秒
+通信耗时 CPU cycles: 4389988040
+通信耗时: 2.000129 秒
+通信耗时 CPU cycles: 4389991024
+通信耗时: 2.000130 秒
+通信耗时 CPU cycles: 4389994302
+通信耗时: 2.000132 秒
+通信耗时 CPU cycles: 4389958910
+通信耗时: 2.000116 秒
+通信耗时 CPU cycles: 4389930670
+通信耗时: 2.000103 秒
+通信耗时 CPU cycles: 4389918770
+通信耗时: 2.000098 秒
+通信耗时 CPU cycles: 4389906726
+通信耗时: 2.000092 秒
+通信耗时 CPU cycles: 4389911098
+通信耗时: 2.000094 秒
+通信耗时 CPU cycles: 4389861840
+通信耗时: 2.000071 秒
+通信耗时 CPU cycles: 4389880244
+通信耗时: 2.000080 秒
+通信耗时 CPU cycles: 4389853374
+通信耗时: 2.000067 秒
+通信耗时 CPU cycles: 4389848406
+通信耗时: 2.000065 秒
+通信耗时 CPU cycles: 4389859270
+通信耗时: 2.000070 秒
+__main__:INFO [2025-11-20 23:00:00,787] worker, report, 1, 82.43012813697686, 17246
+__main__:INFO [2025-11-20 23:00:40,821] worker, report, 1, 81.9304291324288, 17574
+__main__:INFO [2025-11-20 23:00:50,841] worker, report, 1, 328.35301764511433, 17903
+__main__:INFO [2025-11-20 23:01:30,873] worker, report, 1, 82.18318348768898, 18232
+__main__:INFO [2025-11-20 23:02:10,884] worker, report, 1, 82.22831909702077, 18561
+__main__:INFO [2025-11-20 23:02:50,903] worker, report, 1, 82.20993193308014, 18890
+__main__:INFO [2025-11-20 23:04:00,963] worker, report, 1, 46.9601804677122, 19219
+__main__:INFO [2025-11-20 23:04:10,981] worker, report, 1, 328.4025292348658, 19548
+__main__:INFO [2025-11-20 23:04:51,025] worker, report, 1, 82.16014605713485, 19877
+__main__:INFO [2025-11-20 23:05:01,044] worker, report, 1, 328.36861343535577, 20206
+__main__:INFO [2025-11-20 23:05:11,068] worker, report, 1, 328.19713337730934, 20535
+__main__:INFO [2025-11-20 23:06:51,141] worker, report, 1, 32.67645479155429, 20862
+__main__:INFO [2025-11-20 23:08:01,175] worker, report, 1, 46.69143388750735, 21189
+__main__:INFO [2025-11-20 23:08:11,178] worker, report, 1, 326.88768628961753, 21516
+__main__:INFO [2025-11-20 23:08:21,185] worker, report, 1, 326.7809386336431, 21843
+__main__:INFO [2025-11-20 23:08:31,199] worker, report, 1, 326.55720215420445, 22170
+__main__:INFO [2025-11-20 23:09:41,259] worker, report, 1, 46.81652682697004, 22498
+__main__:INFO [2025-11-20 23:10:21,306] worker, report, 1, 81.90400166154664, 22826
+__main__:INFO [2025-11-20 23:10:31,328] worker, report, 1, 328.2936952954276, 23155
+__main__:INFO [2025-11-20 23:10:41,333] worker, report, 1, 326.8162668330211, 23482
+__main__:INFO [2025-11-20 23:11:21,359] worker, report, 1, 82.19666716579, 23811
+__main__:INFO [2025-11-20 23:11:31,380] worker, report, 1, 327.3170541601712, 24139
+__main__:INFO [2025-11-20 23:13:11,486] worker, report, 1, 32.76527054932309, 24467
+__main__:INFO [2025-11-20 23:15:21,578] worker, report, 1, 25.289739526660032, 24796
+__main__:INFO [2025-11-20 23:16:31,662] worker, report, 1, 46.943668003874315, 25125
+__main__:INFO [2025-11-20 23:17:11,674] worker, report, 1, 81.72595601401987, 25452
+__main__:INFO [2025-11-20 23:17:21,681] worker, report, 1, 326.7914265039561, 25779
+__main__:INFO [2025-11-20 23:18:01,702] worker, report, 1, 81.95527127734118, 26107
+__main__:INFO [2025-11-20 23:19:41,786] worker, report, 1, 32.77274496016375, 26435
+__main__:INFO [2025-11-20 23:20:21,818] worker, report, 1, 81.93404338262627, 26763
+__main__:INFO [2025-11-20 23:20:31,835] worker, report, 1, 327.4378220452994, 27091
+__main__:INFO [2025-11-20 23:21:11,867] worker, report, 1, 81.9340165441674, 27419
+__main__:INFO [2025-11-20 23:21:51,880] worker, report, 1, 81.72316473204938, 27746
+__main__:INFO [2025-11-20 23:22:01,899] worker, report, 1, 327.39850933709175, 28074
+__main__:INFO [2025-11-20 23:22:11,923] worker, report, 1, 327.2002273914243, 28402
+__main__:INFO [2025-11-20 23:22:21,946] worker, report, 1, 327.2659599198004, 28730
+__main__:INFO [2025-11-20 23:24:32,062] worker, report, 1, 25.208137180147, 29058
+__main__:INFO [2025-11-20 23:24:42,094] worker, report, 1, 326.97883040916213, 29386
+__main__:INFO [2025-11-20 23:25:22,114] worker, report, 1, 81.70737362156152, 29713
+__main__:INFO [2025-11-20 23:25:32,116] worker, report, 1, 326.9334176718294, 30040
+__main__:INFO [2025-11-20 23:26:42,149] worker, report, 1, 46.69273145103788, 30367
+__main__:INFO [2025-11-20 23:30:52,231] worker, report, 1, 13.075671125552292, 30694
+__main__:INFO [2025-11-20 23:31:02,262] worker, report, 1, 326.9981903918466, 31022
+__main__:INFO [2025-11-20 23:32:12,358] worker, report, 1, 46.65013919253169, 31349
+__main__:INFO [2025-11-20 23:32:22,384] worker, report, 1, 326.17725146595615, 31676
+__main__:INFO [2025-11-20 23:32:32,409] worker, report, 1, 326.1875299542099, 32003
+__main__:INFO [2025-11-20 23:32:42,428] worker, report, 1, 326.3585426355283, 32330
+__main__:INFO [2025-11-20 23:33:22,472] worker, report, 1, 81.41066923295396, 32656
+__main__:INFO [2025-11-20 23:33:32,480] worker, report, 1, 325.72700401849124, 32982
+__main__:INFO [2025-11-20 23:34:12,528] worker, report, 1, 81.15426174525533, 33307
+__main__:INFO [2025-11-20 23:34:52,570] worker, report, 1, 81.66272369222858, 33634
+__main__:INFO [2025-11-20 23:35:02,574] worker, report, 1, 326.8969889282545, 33961
+__main__:INFO [2025-11-20 23:35:12,604] worker, report, 1, 327.00028896204674, 34289
+__main__:INFO [2025-11-20 23:35:22,636] worker, report, 1, 325.9740179055746, 34616
+__main__:INFO [2025-11-20 23:36:32,667] worker, report, 1, 46.693027279549035, 34943
+__main__:INFO [2025-11-20 23:36:42,698] worker, report, 1, 325.9921401790243, 35270
+__main__:INFO [2025-11-20 23:37:22,736] worker, report, 1, 81.67294791819756, 35597
+__main__:INFO [2025-11-20 23:38:02,767] worker, report, 1, 81.68737706318059, 35924
+__main__:INFO [2025-11-20 23:38:12,783] worker, report, 1, 326.48768345417454, 36251
+__main__:INFO [2025-11-20 23:38:22,806] worker, report, 1, 326.22837104238573, 36578
+__main__:INFO [2025-11-20 23:42:02,908] worker, report, 1, 14.8567586150986, 36905
+__main__:INFO [2025-11-20 23:42:12,933] worker, report, 1, 326.17926832577473, 37232
+__main__:INFO [2025-11-20 23:42:22,937] worker, report, 1, 325.86293616486023, 37558
+__main__:INFO [2025-11-20 23:43:02,984] worker, report, 1, 81.90409869692077, 37886
+__main__:INFO [2025-11-20 23:44:43,069] worker, report, 1, 32.67229786253056, 38213
+__main__:INFO [2025-11-20 23:45:23,098] worker, report, 1, 81.69122173886176, 38540
+__main__:INFO [2025-11-20 23:50:03,223] worker, report, 1, 11.673371045949274, 38867
+__main__:INFO [2025-11-20 23:50:13,228] worker, report, 1, 326.81916381945797, 39194
+__main__:INFO [2025-11-20 23:50:23,232] worker, report, 1, 326.8795215958512, 39521
+__main__:INFO [2025-11-20 23:50:33,250] worker, report, 1, 327.40660487914795, 39849
+__main__:INFO [2025-11-20 23:51:13,303] worker, report, 1, 81.8908786485751, 40177
+__main__:INFO [2025-11-20 23:51:23,327] worker, report, 1, 325.2355811875094, 40503
+__main__:INFO [2025-11-20 23:51:33,331] worker, report, 1, 325.86897815590805, 40829
+__main__:INFO [2025-11-20 23:52:43,362] worker, report, 1, 46.55036509870213, 41155
+__main__:INFO [2025-11-20 23:52:53,370] worker, report, 1, 325.76201058558553, 41481
+__main__:INFO [2025-11-20 23:53:03,378] worker, report, 1, 325.74603902158725, 41807
+__main__:INFO [2025-11-20 23:53:13,384] worker, report, 1, 325.78508597507846, 42133
+__main__:INFO [2025-11-20 23:53:53,400] worker, report, 1, 81.46683147634474, 42459
+__main__:INFO [2025-11-20 23:55:03,429] worker, report, 1, 46.55268342872009, 42785
+__main__:INFO [2025-11-20 23:55:43,452] worker, report, 1, 81.45335123658052, 43111
+__main__:INFO [2025-11-20 23:56:53,491] worker, report, 1, 46.54511785342168, 43437
+__main__:INFO [2025-11-20 23:57:33,519] worker, report, 1, 81.44271025457314, 43763
+__main__:INFO [2025-11-20 23:58:13,545] worker, report, 1, 81.44686482134288, 44089
+__main__:INFO [2025-11-20 23:58:23,549] worker, report, 1, 325.8720846652525, 44415
+__main__:INFO [2025-11-21 00:00:33,626] worker, report, 1, 25.215881460837355, 44743
+__main__:INFO [2025-11-21 00:00:43,657] worker, report, 1, 327.9925867799636, 45072
+__main__:INFO [2025-11-21 00:00:53,660] worker, report, 1, 327.87896561563906, 45400
+__main__:INFO [2025-11-21 00:01:33,717] worker, report, 1, 81.88430970240277, 45728
+__main__:INFO [2025-11-21 00:02:13,749] worker, report, 1, 81.68514252998578, 46055
+__main__:INFO [2025-11-21 00:02:23,756] worker, report, 1, 326.74736173293593, 46382
+__main__:INFO [2025-11-21 00:02:33,762] worker, report, 1, 326.80340234165465, 46709
+__main__:INFO [2025-11-21 00:02:43,769] worker, report, 1, 326.79326409174416, 47036
+__main__:INFO [2025-11-21 00:04:53,838] worker, report, 1, 25.140484283145078, 47363
+__main__:INFO [2025-11-21 00:06:33,903] worker, report, 1, 32.67857667076925, 47690
+__main__:INFO [2025-11-21 00:06:43,929] worker, report, 1, 327.17671953836634, 48018
+__main__:INFO [2025-11-21 00:07:23,982] worker, report, 1, 81.89050476990033, 48346
+__main__:INFO [2025-11-21 00:08:34,016] worker, report, 1, 46.54894042608065, 48672
+__main__:INFO [2025-11-21 00:10:14,063] worker, report, 1, 32.68452047375443, 48999
+__main__:WARNING [2025-11-21 00:10:39,936] Task 1 exited (code=0) with finished_iterations=48999 expected=100000. Last log lines:
+Train Epoch     #4:  99%|█████████▊| 24661/25000 [26:55<00:10, 32.26it/s]
+Train Epoch     #4:  99%|█████████▊| 24665/25000 [26:55<00:10, 32.39it/s]
+Train Epoch     #4:  99%|█████████▊| 24669/25000 [26:55<00:10, 32.50it/s]
+Train Epoch     #4:  99%|█████████▊| 24673/25000 [26:56<00:10, 32.55it/s]
+Train Epoch     #4:  99%|█████████▊| 24677/25000 [26:56<00:09, 32.60it/s]
+Train Epoch     #4:  99%|█████████▊| 24681/25000 [26:56<00:09, 32.62it/s]
+Train Epoch     #4:  99%|█████████▊| 24685/25000 [26:56<00:09, 32.66it/s]
+Train Epoch     #4:  99%|█████████▉| 24689/25000 [26:56<00:09, 32.68it/s]
+Train Epoch     #4:  99%|█████████▉| 24693/25000 [26:56<00:09, 32.69it/s]
+Train Epoch     #4:  99%|█████████▉| 24697/25000 [26:56<00:09, 32.68it/s]
+Train Epoch     #4:  99%|█████████▉| 24701/25000 [26:56<00:09, 32.69it/s]
+Train Epoch     #4:  99%|█████████▉| 24705/25000 [26:57<00:09, 32.69it/s]
+Train Epoch     #4:  99%|█████████▉| 24709/25000 [26:57<00:08, 32.72it/s]
+Train Epoch     #4:  99%|█████████▉| 24713/25000 [26:57<00:08, 32.69it/s]
+Train Epoch     #4:  99%|█████████▉| 24717/25000 [26:57<00:08, 32.71it/s]
+Train Epoch     #4:  99%|█████████▉| 24721/25000 [26:57<00:08, 32.69it/s]
+Train Epoch     #4:  99%|█████████▉| 24725/25000 [26:57<00:08, 32.69it/s]
+Train Epoch     #4:  99%|█████████▉| 24729/25000 [26:57<00:08, 32.68it/s]
+Train Epoch     #4:  99%|█████████▉| 24733/25000 [26:57<00:08, 32.66it/s]
+Train Epoch     #4:  99%|█████████▉| 24737/25000 [26:58<00:08, 32.66it/s]
+Train Epoch     #4:  99%|█████████▉| 24741/25000 [26:58<00:07, 32.67it/s]
+Train Epoch     #4:  99%|█████████▉| 24745/25000 [26:58<00:07, 32.66it/s]
+Train Epoch     #4:  99%|█████████▉| 24749/25000 [26:58<00:07, 32.51it/s]
+Train Epoch     #4:  99%|█████████▉| 24753/25000 [26:58<00:07, 32.56it/s]
+Train Epoch     #4:  99%|█████████▉| 24757/25000 [26:58<00:07, 32.60it/s]
+Train Epoch     #4:  99%|█████████▉| 24761/25000 [26:58<00:07, 32.63it/s]
+Train Epoch     #4:  99%|█████████▉| 24765/25000 [26:58<00:07, 32.65it/s]
+Train Epoch     #4:  99%|█████████▉| 24769/25000 [26:59<00:07, 32.65it/s]
+Train Epoch     #4:  99%|█████████▉| 24773/25000 [26:59<00:06, 32.65it/s]
+Train Epoch     #4:  99%|█████████▉| 24777/25000 [26:59<00:06, 32.66it/s]
+Train Epoch     #4:  99%|█████████▉| 24781/25000 [26:59<00:06, 32.67it/s]
+Train Epoch     #4:  99%|█████████▉| 24785/25000 [26:59<00:06, 32.67it/s]
+Train Epoch     #4:  99%|█████████▉| 24789/25000 [26:59<00:06, 32.69it/s]
+Train Epoch     #4:  99%|█████████▉| 24793/25000 [26:59<00:06, 32.69it/s]
+Train Epoch     #4:  99%|█████████▉| 24797/25000 [26:59<00:06, 32.69it/s]
+Train Epoch     #4:  99%|█████████▉| 24801/25000 [27:00<00:06, 32.70it/s]
+Train Epoch     #4:  99%|█████████▉| 24805/25000 [27:00<00:05, 32.64it/s]
+Train Epoch     #4:  99%|█████████▉| 24809/25000 [27:00<00:05, 32.66it/s]
+Train Epoch     #4:  99%|█████████▉| 24813/25000 [27:00<00:05, 32.67it/s]
+Train Epoch     #4:  99%|█████████▉| 24817/25000 [27:00<00:05, 32.69it/s]
+Train Epoch     #4:  99%|█████████▉| 24821/25000 [27:00<00:05, 32.68it/s]
+Train Epoch     #4:  99%|█████████▉| 24825/25000 [27:00<00:05, 32.70it/s]
+Train Epoch     #4:  99%|█████████▉| 24829/25000 [27:00<00:05, 32.69it/s]
+Train Epoch     #4:  99%|█████████▉| 24833/25000 [27:00<00:05, 32.66it/s]
+Train Epoch     #4:  99%|█████████▉| 24837/25000 [27:01<00:04, 32.67it/s]
+Train Epoch     #4:  99%|█████████▉| 24841/25000 [27:01<00:04, 32.59it/s]
+Train Epoch     #4:  99%|█████████▉| 24845/25000 [27:01<00:04, 32.61it/s]
+Train Epoch     #4:  99%|█████████▉| 24849/25000 [27:01<00:04, 32.64it/s]
+Train Epoch     #4:  99%|█████████▉| 24853/25000 [27:01<00:04, 32.65it/s]
+Train Epoch     #4:  99%|█████████▉| 24857/25000 [27:01<00:04, 32.67it/s]
+Train Epoch     #4:  99%|█████████▉| 24861/25000 [27:01<00:04, 32.69it/s]
+Train Epoch     #4:  99%|█████████▉| 24865/25000 [27:01<00:04, 32.67it/s]
+Train Epoch     #4:  99%|█████████▉| 24869/25000 [27:02<00:04, 32.68it/s]
+Train Epoch     #4:  99%|█████████▉| 24873/25000 [27:02<00:03, 32.68it/s]
+Train Epoch     #4: 100%|█████████▉| 24877/25000 [27:02<00:03, 32.68it/s]
+Train Epoch     #4: 100%|█████████▉| 24881/25000 [27:02<00:03, 32.69it/s]
+Train Epoch     #4: 100%|█████████▉| 24885/25000 [27:02<00:03, 32.69it/s]
+Train Epoch     #4: 100%|█████████▉| 24889/25000 [27:02<00:03, 32.70it/s]
+Train Epoch     #4: 100%|█████████▉| 24893/25000 [27:02<00:03, 32.69it/s]trainer:INFO [2025-11-20 16:10:14,062] job 1, report, 327
+
+Train Epoch     #4: 100%|█████████▉| 24897/25000 [27:02<00:03, 32.47it/s]
+Train Epoch     #4: 100%|█████████▉| 24901/25000 [27:03<00:03, 32.52it/s]
+Train Epoch     #4: 100%|█████████▉| 24905/25000 [27:03<00:02, 32.56it/s]
+Train Epoch     #4: 100%|█████████▉| 24909/25000 [27:03<00:02, 32.60it/s]
+Train Epoch     #4: 100%|█████████▉| 24913/25000 [27:03<00:02, 32.63it/s]
+Train Epoch     #4: 100%|█████████▉| 24917/25000 [27:03<00:02, 32.62it/s]
+Train Epoch     #4: 100%|█████████▉| 24921/25000 [27:03<00:02, 32.64it/s]
+Train Epoch     #4: 100%|█████████▉| 24925/25000 [27:03<00:02, 32.66it/s]
+Train Epoch     #4: 100%|█████████▉| 24929/25000 [27:03<00:02, 32.67it/s]
+Train Epoch     #4: 100%|█████████▉| 24933/25000 [27:04<00:02, 32.68it/s]
+Train Epoch     #4: 100%|█████████▉| 24937/25000 [27:04<00:01, 32.67it/s]
+Train Epoch     #4: 100%|█████████▉| 24941/25000 [27:04<00:01, 32.68it/s]
+Train Epoch     #4: 100%|█████████▉| 24945/25000 [27:04<00:01, 32.67it/s]
+Train Epoch     #4: 100%|█████████▉| 24949/25000 [27:04<00:01, 32.68it/s]
+Train Epoch     #4: 100%|█████████▉| 24953/25000 [27:04<00:01, 32.67it/s]
+Train Epoch     #4: 100%|█████████▉| 24957/25000 [27:04<00:01, 32.70it/s]
+Train Epoch     #4: 100%|█████████▉| 24961/25000 [27:04<00:01, 32.69it/s]
+Train Epoch     #4: 100%|█████████▉| 24965/25000 [27:05<00:01, 32.70it/s]
+Train Epoch     #4: 100%|█████████▉| 24969/25000 [27:05<00:00, 32.71it/s]
+Train Epoch     #4: 100%|█████████▉| 24973/25000 [27:05<00:00, 32.71it/s]
+Train Epoch     #4: 100%|█████████▉| 24977/25000 [27:05<00:00, 32.71it/s]
+Train Epoch     #4: 100%|█████████▉| 24981/25000 [27:05<00:00, 32.71it/s]
+Train Epoch     #4: 100%|█████████▉| 24985/25000 [27:05<00:00, 32.71it/s]
+Train Epoch     #4: 100%|█████████▉| 24989/25000 [27:05<00:00, 32.72it/s]
+Train Epoch     #4: 100%|█████████▉| 24993/25000 [27:05<00:00, 32.78it/s]
+Train Epoch     #4: 100%|█████████▉| 24997/25000 [27:06<00:00, 33.00it/s]
+Train Epoch     #4: 100%|██████████| 25000/25000 [27:06<00:00, 15.37it/s]
+
+Train Epoch     #5: 0it [00:00, ?it/s][W pthreadpool-cpp.cc:90] Warning: Leaking Caffe2 thread-pool after fork. (function pthreadpool)
+[W pthreadpool-cpp.cc:90] Warning: Leaking Caffe2 thread-pool after fork. (function pthreadpool)
+[W pthreadpool-cpp.cc:90] Warning: Leaking Caffe2 thread-pool after fork. (function pthreadpool)
+[W pthreadpool-cpp.cc:90] Warning: Leaking Caffe2 thread-pool after fork. (function pthreadpool)
+
+Train Epoch     #5: 0it [00:00, ?it/s]
+trainer:INFO [2025-11-20 16:10:17,637] job 1, report, 105
+trainer:INFO [2025-11-20 16:10:37,638] job 1, report, fail, <_InactiveRpcError of RPC that terminated with:
+	status = StatusCode.UNAVAILABLE
+	details = "failed to connect to all addresses"
+	debug_error_string = "{"created":"@1763655037.637991710","description":"Failed to pick subchannel","file":"src/core/ext/filters/client_channel/client_channel.cc","file_line":3186,"referenced_errors":[{"created":"@1763655037.637991058","description":"failed to connect to all addresses","file":"src/core/lib/transport/error_utils.cc","file_line":146,"grpc_status":14}]}"
+>

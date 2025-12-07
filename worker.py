@@ -237,10 +237,35 @@ class Worker(object):
         finished_tasks = []
 
         for job_id, task in self._tasks.items():
-            if task.return_code == None:
+            # if task.return_code == None:
+            #     continue
+            # assert task._finished_iterations == task._iterations
+            if task.return_code is None:
                 continue
-            assert task._finished_iterations == task._iterations
-            
+
+            rc = task.return_code
+            # If the task ended but did not complete all iterations, log warning
+            if task._finished_iterations != task._iterations:
+                try:
+                    # attempt to capture the last 100 lines of the job log
+                    log_path = task.log_path
+                    tail_lines = ''
+                    if os.path.exists(log_path):
+                        with open(log_path, 'rb') as lf:
+                            lf.seek(0, os.SEEK_END)
+                            size = lf.tell()
+                            # read at most last 64KB
+                            to_read = min(size, 65536)
+                            lf.seek(size - to_read)
+                            tail = lf.read().decode('utf-8', errors='replace')
+                            tail_lines = '\n'.join(tail.splitlines()[-100:])
+                    self._logger.warning(f"Task {task._job_id} exited (code={rc}) with finished_iterations={task._finished_iterations} expected={task._iterations}. Last log lines:\n{tail_lines}")
+                except Exception:
+                    self._logger.warning(f"Task {task._job_id} exited (code={rc}) with finished_iterations={task._finished_iterations} expected={task._iterations} (could not read log)")
+
+            # Treat the task as finished regardless of equality; higher-level logic
+            # records and then removes finished tasks. This avoids hard crashes on
+            # partial/failed runs and lets the system continue.
             finished_tasks.append(task)
         
         if len(finished_tasks) > 0:

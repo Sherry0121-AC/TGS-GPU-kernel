@@ -100,11 +100,11 @@ class Task(object):
         return bash_cmd
 
 
-    def imagenet(self):
+    def imagenet(self, base_model):
         num_gpus = len(self._gpus.split(','))
         bash_cmd = ""
         if num_gpus == 1:
-            bash_cmd = f'python /cluster/workloads/pytorch_imagenet_torchvision.py --iterations {self._iterations} --batch-size {self._batch_size} --model {self._job_name} --train-dir /cluster/datasets/tiny-imagenet-200/train'
+            bash_cmd = f'python /cluster/workloads/pytorch_imagenet_torchvision.py --iterations {self._iterations} --batch-size {self._batch_size} --model {base_model} --train-dir /cluster/datasets/tiny-imagenet-200/train'
             # bash_cmd = f'python /cluster/workloads/pytorch_resnet_inference.py --data-dir /cluster/datasets/tiny-imagenet-200/train  --model resnet50  --batch-size 128   --device auto  --amp  --topk 5 --out preds_resnet50_top5.csv'
         else:
             bash_cmd = f'horovodrun -np {num_gpus} -H localhost:{num_gpus} python /cluster/workloads/horovod_imagenet_torchvision.py --iterations {self._iterations} --batch-size {self._batch_size} --model {self._job_name} --train-dir /cluster/datasets/tiny-imagenet-200/train'
@@ -115,6 +115,28 @@ class Task(object):
             bash_cmd += ' |& grep -v "Read -1"'
         return bash_cmd
 
+    def imagenet_infer(self, base_model):
+        """同一个模型的推理脚本（pytorch_imagenet_inference.py）"""
+        num_gpus = len(self._gpus.split(','))
+        bash_cmd = ""
+
+        if num_gpus != 1:
+            # 暂时推理只做单卡，如果你以后想做多卡推理再扩展
+            raise Exception("imagenet_infer currently only supports single GPU")
+
+        bash_cmd = (
+            f'python /cluster/workloads/pytorch_resnet_inference.py '
+            f'--iterations {self._iterations} '
+            f'--batch-size {self._batch_size} '
+            f'--model {base_model} '
+            f'--train-dir /cluster/datasets/tiny-imagenet-200/train'
+        )
+
+        bash_cmd += f' --scheduler_ip {self._scheduler_ip}'
+        bash_cmd += f' --trainer_port {self.get_idle_port()}'
+        bash_cmd += f' --job_id {self._job_id}'
+
+        return bash_cmd
 
     def espnet2(self):
         bash_cmd = f'cd /workspace/espnet/egs2/aishell/asr1; ./run.sh --lm_args "--lm_conf layer=48"'
@@ -160,8 +182,27 @@ class Task(object):
             bash_cmd = self.dlrm()
         elif self._job_name == 'espnet2':
             bash_cmd = self.espnet2()
-        elif self._job_name in ['resnet50', 'resnet152', 'mobilenet_v2', 'shufflenet_v2_x0_5', 'shufflenet_v2_x1_0', 'shufflenet_v2_x2_0', 'resnet34', 'alexnet']:
-            bash_cmd = self.imagenet()
+        # elif self._job_name in ['resnet50', 'resnet152', 'mobilenet_v2', 'shufflenet_v2_x0_5', 'shufflenet_v2_x1_0', 'shufflenet_v2_x2_0', 'resnet34', 'alexnet']:
+            # bash_cmd = self.imagenet()
+        # -------- 这里开始是 ImageNet 相关模型 --------
+        elif any(self._job_name.startswith(prefix) for prefix in
+                 ['resnet50', 'resnet152', 'mobilenet_v2',
+                  'shufflenet_v2_x0_5', 'shufflenet_v2_x1_0',
+                  'shufflenet_v2_x2_0', 'resnet34', 'alexnet']):
+
+            # 约定命名：resnet50_train / resnet50_infer
+            if self._job_name.endswith('_train'):
+                base_model = self._job_name[:-6]   # 去掉 "_train"
+                bash_cmd = self.imagenet(base_model)
+            elif self._job_name.endswith('_infer'):
+                base_model = self._job_name[:-6]   # 去掉 "_infer"
+                bash_cmd = self.imagenet_infer(base_model)
+            else:
+                # 旧用法：如果你仍然写成 resnet50，就默认走训练 or 推理（二选一，你自己定）
+                base_model = self._job_name
+                # 比如默认认为是训练：
+                bash_cmd = self.imagenet(base_model)
+
         elif self._job_name[:14] == 'tf_benchmarks-':
             bash_cmd = self.tf_benchmarks(self._job_name[14:])
         elif self._job_name == 'tf-gcn':

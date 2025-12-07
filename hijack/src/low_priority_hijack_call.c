@@ -624,7 +624,8 @@ static inline void rate_limiter(const long long kernel_size) {
 // 4. 主动向高优先级容器报告自己的GPU使用率
 static void *rate_watcher(void *v_device) {
   const CUdevice device = (uintptr_t)v_device;
-  const unsigned long duration = 50;
+  // const unsigned long duration = 50;
+  const unsigned long duration = 20;
   const struct timespec unit_time = {
     .tv_sec = duration / 1000,
     .tv_nsec = duration % 1000 * MILLISEC,

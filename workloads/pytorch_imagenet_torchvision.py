@@ -17,6 +17,7 @@ from torchvision import datasets, transforms, models
 import os
 import math
 from tqdm import tqdm
+import numpy as np
 
 # Training settings
 parser = argparse.ArgumentParser(description='PyTorch ImageNet Example',
@@ -93,7 +94,6 @@ def train(epoch):
             timestamp = time.time()
             trainer.record(timestamp - last_timestamp)
             last_timestamp = timestamp
-
 
 
 # Horovod: using `lr = base_lr * hvd.size()` from the very beginning leads to worse final
