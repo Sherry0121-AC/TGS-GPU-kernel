@@ -58,9 +58,11 @@ cd hijack
 
 ## 5. Model Configuration --> config/test_tgs.csv
 
-如果要跑推理模型，在model name下，写 **_infer
-如果要跑训练模型，在model name下，写 **_train
-可以更改submit_time来更好的观察TGS对于低优先级的抑制效果
+1.如果要跑推理模型，在model name下，写 **_infer
+
+2.如果要跑训练模型，在model name下，写 **_train
+
+3.可以更改submit_time来更好的观察TGS对于低优先级的抑制效果
 
 ## 6. Run example
 
