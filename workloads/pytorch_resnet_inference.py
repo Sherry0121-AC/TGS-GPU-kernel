@@ -15,6 +15,8 @@ from torch.utils.data import DataLoader
 from tqdm import tqdm
 import numpy as np
 
+latencies = []
+
 # ---------------------------------------------------------
 # Inference arguments（接口与训练脚本保持一致）
 # ---------------------------------------------------------
@@ -80,6 +82,8 @@ def infer(epoch):
 
             # 汇报给 Trainer（务必要保持，否则 worker 统计不到）
             timestamp = time.time()
+            batch_latency = timestamp - last_timestamp
+            latencies.append(batch_latency)
             trainer.record(timestamp - last_timestamp)
             last_timestamp = timestamp
             
@@ -98,6 +102,7 @@ def infer(epoch):
 if __name__ == '__main__':
     args = parser.parse_args()
 
+    start = time.time()
     # Environment（与训练脚本保持一致）
     args.cuda = not args.no_cuda and torch.cuda.is_available()
 
@@ -169,3 +174,13 @@ if __name__ == '__main__':
             break
 
     trainer.close()
+
+    np.save(f"infer_latency_{args.job_id}.npy", np.array(latencies))
+    print(f"Saved latency profile to infer_latency_{args.job_id}.npy")
+
+    end = time.time()
+    jct = end - start
+    print(f"[Inference] JCT = {jct:.3f} seconds")
+
+    with open(f"jct_infer_{args.job_id}.txt", "w") as f:
+        f.write(str(jct))

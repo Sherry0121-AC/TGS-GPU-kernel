@@ -19,6 +19,8 @@ import math
 from tqdm import tqdm
 import numpy as np
 
+latencies = []
+
 # Training settings
 parser = argparse.ArgumentParser(description='PyTorch ImageNet Example',
                                  formatter_class=argparse.ArgumentDefaultsHelpFormatter)
@@ -92,6 +94,8 @@ def train(epoch):
             t.update(1)
 
             timestamp = time.time()
+            batch_latency = timestamp - last_timestamp
+            latencies.append(batch_latency)
             trainer.record(timestamp - last_timestamp)
             last_timestamp = timestamp
 
@@ -141,6 +145,7 @@ class Metric(object):
 if __name__ == '__main__':
     args = parser.parse_args()
 
+    start = time.time()
     args.cuda = not args.no_cuda and torch.cuda.is_available()
 
     allreduce_batch_size = args.batch_size * args.batches_per_allreduce
@@ -204,3 +209,13 @@ if __name__ == '__main__':
         train(epoch)
     
     trainer.close()
+
+    np.save(f"train_latency_{args.job_id}.npy", np.array(latencies))
+    print(f"[train] Latency log saved: train_latency_{args.job_id}.npy")
+
+    end = time.time()
+    jct = end - start
+    print(f"[train] JCT = {jct:.3f} seconds")
+
+    with open(f"jct_train_{args.job_id}.txt", "w") as f:
+        f.write(str(jct))
