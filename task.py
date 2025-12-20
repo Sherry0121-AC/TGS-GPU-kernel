@@ -116,12 +116,10 @@ class Task(object):
         return bash_cmd
 
     def imagenet_infer(self, base_model):
-        """同一个模型的推理脚本（pytorch_imagenet_inference.py）"""
+        """同一个模型的推理脚本（pytorch_resnet_inference.py）"""
         num_gpus = len(self._gpus.split(','))
-        bash_cmd = ""
 
         if num_gpus != 1:
-            # 暂时推理只做单卡，如果你以后想做多卡推理再扩展
             raise Exception("imagenet_infer currently only supports single GPU")
 
         bash_cmd = (
@@ -129,7 +127,13 @@ class Task(object):
             f'--iterations {self._iterations} '
             f'--batch-size {self._batch_size} '
             f'--model {base_model} '
-            f'--train-dir /cluster/datasets/tiny-imagenet-200/train'
+            f'--train-dir /cluster/datasets/tiny-imagenet-200/train '
+            # 只对推理启用 Poisson batch
+            f'--poisson-batch '
+            f'--bs-mean {max(1, int(int(self._batch_size) / 2))} '
+            f'--bs-min 1 '
+            f'--bs-max {int(self._batch_size)} '
+            f'--shuffle '
         )
 
         bash_cmd += f' --scheduler_ip {self._scheduler_ip}'
@@ -137,6 +141,7 @@ class Task(object):
         bash_cmd += f' --job_id {self._job_id}'
 
         return bash_cmd
+
 
     def espnet2(self):
         bash_cmd = f'cd /workspace/espnet/egs2/aishell/asr1; ./run.sh --lm_args "--lm_conf layer=48"'

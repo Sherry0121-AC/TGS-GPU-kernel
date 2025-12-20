@@ -33,25 +33,52 @@ class Trainer(object):
         print(f'LOG_FILE_PATH: {self._fd}')
     
 
-    def update_stats(self, iteration_time):
+    # def update_stats(self, iteration_time):
+    #     self._finished_iteraions += 1
+    #     if self._fd != None:
+    #         print('%lf %lf' % (time.time(), self._batch_size / iteration_time), file=self._fd)
+
+
+    # def record(self, iteration_time):
+    #     self.update_stats(iteration_time)
+
+    #     if time.time() - self._last_report_time >= 10:
+    #         self._client_for_scheduler.report_stats(self._job_id, self._finished_iteraions)
+    #         self._finished_iteraions = 0
+    #         self._last_report_time = time.time()
+
+    def update_stats(self, iteration_time, batch_size=None):
         self._finished_iteraions += 1
-        if self._fd != None:
-            print('%lf %lf' % (time.time(), self._batch_size / iteration_time), file=self._fd)
+        if self._fd is not None:
+            bs = self._batch_size if batch_size is None else batch_size
+            thr = 0.0 if iteration_time <= 0 else (bs / iteration_time)
+            print('%lf %lf' % (time.time(), thr), file=self._fd)
 
-
-    def record(self, iteration_time):
-        self.update_stats(iteration_time)
+    def record(self, iteration_time, batch_size=None):
+        self.update_stats(iteration_time, batch_size=batch_size)
 
         if time.time() - self._last_report_time >= 10:
             self._client_for_scheduler.report_stats(self._job_id, self._finished_iteraions)
             self._finished_iteraions = 0
             self._last_report_time = time.time()
 
+    # def close(self):
+    #     self._client_for_scheduler.report_stats(self._job_id, self._finished_iteraions)
+    #     self._finished_iteraions = 0
 
     def close(self):
-        self._client_for_scheduler.report_stats(self._job_id, self._finished_iteraions)
-        self._finished_iteraions = 0
-
+        try:
+            self._client_for_scheduler.report_stats(self._job_id, self._finished_iteraions)
+        except Exception as e:
+            self._logger.warning(f'job {self._job_id}, final report_stats fail: {e}')
+        finally:
+            self._finished_iteraions = 0
+            if self._fd is not None:
+                try:
+                    self._fd.flush()
+                    self._fd.close()
+                except Exception:
+                    pass
 
 if __name__  == '__main__':
     parser = argparse.ArgumentParser()

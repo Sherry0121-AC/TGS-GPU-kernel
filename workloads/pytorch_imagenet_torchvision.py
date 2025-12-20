@@ -210,12 +210,17 @@ if __name__ == '__main__':
     
     trainer.close()
 
-    np.save(f"train_latency_{args.job_id}.npy", np.array(latencies))
-    print(f"[train] Latency log saved: train_latency_{args.job_id}.npy")
-
     end = time.time()
     jct = end - start
-    print(f"[train] JCT = {jct:.3f} seconds")
 
-    with open(f"jct_train_{args.job_id}.txt", "w") as f:
+    out_dir = "/cluster/backup_logs"
+    os.makedirs(out_dir, exist_ok=True)
+
+    out_path = os.path.join(out_dir, f"train_latency_{args.job_id}.npy")
+    np.save(out_path, np.array(latencies))
+    print(f"[train]] Latency log saved: {out_path}")
+
+    jct_path = os.path.join(out_dir, f"jct_train_{args.job_id}.txt")
+    with open(jct_path, "w") as f:
         f.write(str(jct))
+    print(f"[trian] JCT saved: {jct_path}")
